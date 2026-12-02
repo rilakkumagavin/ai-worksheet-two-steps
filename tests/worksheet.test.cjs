@@ -150,3 +150,27 @@ test('student PDF verification preserves real scene art and measures handwriting
   assert.doesNotMatch(prompt, /比對24句/);
   assert.match(app.ids.get('chatgpt-pdf-prompt').value, /不能誤寫為歷史上增加/);
 });
+
+test('blocked clipboard reveals a collapsed prompt and selects all text for manual copy', async () => {
+  const app = setup();
+  const field=app.ids.get('student-pdf-check-prompt');
+  const parent={tagName:'DETAILS',open:false,parentElement:null};
+  let selected=false;field.parentElement=parent;field.select=()=>{selected=true;};
+  app.run("navigator.clipboard.writeText=async()=>{throw new Error('blocked')}");
+  await app.run("copyText(document.getElementById('student-pdf-check-prompt').value,document.getElementById('student-pdf-check-prompt'))");
+  assert.equal(parent.open,true);
+  assert.equal(selected,true);
+  assert.match(app.ids.get('toast').textContent,/Ctrl\+C/);
+});
+
+test('clipboard fallback attempts the browser copy command before asking for manual copy', async () => {
+  const app=setup();
+  app.run(`navigator.clipboard.writeText=async()=>{throw new Error('blocked')};
+    let fallbackValue='';let command='';
+    document.createElement=()=>({style:{},setAttribute(){},focus(){},select(){fallbackValue=this.value},remove(){}});
+    document.body={appendChild(){}};document.execCommand=c=>{command=c;return true;};`);
+  await app.run("copyText('完整測試指令')");
+  assert.equal(app.run('fallbackValue'),'完整測試指令');
+  assert.equal(app.run('command'),'copy');
+  assert.match(app.ids.get('toast').textContent,/已複製/);
+});

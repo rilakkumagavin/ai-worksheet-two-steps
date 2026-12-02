@@ -297,7 +297,26 @@ function render(){$('blankAmount').disabled=state.blankMode!=='exact';$('countBa
   $('material-status').textContent = !state.material.trim()
     ? '請貼上教材分析，再填入單一課次及來源範圍。'
     : errors.length ? errors.join(' ') : '基本資料一致，可複製指令。教材證據與實圖仍待核對。';}
-async function copyText(text,field){if(!text.trim()){toast('請先填入教材內容。');return;}try{await navigator.clipboard.writeText(text);toast('已複製，可以貼到對應平台。');}catch{if(field){field.focus();field.select();}toast('自動複製不可用，請選取文字後手動複製。');}}
+async function copyText(text,field){
+  if(!text.trim()){toast('請先填入教材內容。');return;}
+  let copied=false;
+  try{await navigator.clipboard.writeText(text);copied=true;}catch{}
+  if(!copied && typeof document.execCommand==='function' && typeof document.createElement==='function'){
+    const previous=document.activeElement;
+    const temporary=document.createElement('textarea');
+    temporary.value=text;temporary.setAttribute('readonly','');
+    temporary.style.position='fixed';temporary.style.top='0';temporary.style.left='0';temporary.style.opacity='0';
+    document.body.appendChild(temporary);temporary.focus();temporary.select();
+    try{copied=document.execCommand('copy');}catch{}
+    temporary.remove();if(previous&&typeof previous.focus==='function')previous.focus();
+  }
+  if(copied){toast('已複製，可以貼到對應平台。');return;}
+  if(field){
+    for(let parent=field.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+    field.focus();field.select();
+    toast('已展開並選取完整指令，請按 Ctrl+C（Mac：⌘C）複製。');
+  }else toast('自動複製不可用，請手動選取文字複製。');
+}
 for(const key of [...editableExampleFields, 'reviewMode', 'quickBlankAmount', 'directGrade', 'directSubject']){$(key).value=state[key];$(key).addEventListener('input',()=>{state[key]=$(key).value;if(key!=='issues')clearChecks();render();save();});}
 document.querySelectorAll('[data-grade]').forEach(el=>el.addEventListener('click',()=>{state.grade=el.dataset.grade;clearChecks();render();save();}));
 document.querySelectorAll('[data-check]').forEach(el=>{el.checked=state.checks[el.dataset.check]===true;el.addEventListener('change',()=>{state.checks[el.dataset.check]=el.checked;updateQaCount();save();});});
