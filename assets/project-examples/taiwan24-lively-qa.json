@@ -1,0 +1,27 @@
+{
+  "status": "digital_checks_passed",
+  "questions": 24,
+  "distribution": [
+    8,
+    8,
+    8
+  ],
+  "paper_mm": [
+    297,
+    210
+  ],
+  "pages_each": 1,
+  "student_text_review": "依實圖逐句抄錄24題，前後接詞、限定語及主答案外露均已人工比對",
+  "teacher_pixel_changes_outside_fields": 0,
+  "min_field_width_mm": 15.348322147651007,
+  "max_field_width_mm": 25.115436241610738,
+  "min_field_height_mm": 4.578199052132701,
+  "max_field_height_mm": 5.7725118483412325,
+  "teacher_review": "not_reviewed",
+  "physical_print_trial": "not_performed",
+  "note": "不套用舊版41×7.5mm等長框驗收；欄位依答案長短自然穿插，書寫舒適度須實際試印。",
+  "hashes": {
+    "發現臺灣之美-活潑24格-學生版.pdf": "b9490c4c60b4bb6a62dfd5d7cc6f9118847a164193a1e1ba3e7d826e2367043d",
+    "發現臺灣之美-活潑24格-教師答案版.pdf": "027000e1839848e1e62d7e63998b2898b31ef6f2fb23812d036649d052d91e54"
+  }
+}

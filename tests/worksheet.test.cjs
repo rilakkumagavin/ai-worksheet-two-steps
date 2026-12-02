@@ -109,16 +109,16 @@ test('every student route requires illustrated scenes and detailed upper-grade c
   for (const id of ['image-prompt','chatgpt-pdf-prompt','direct-prompt']) {
     const prompt = app.ids.get(id).value;
     assert.match(prompt, /24格.*28–32格/s);
-    assert.match(prompt, /每區至少3組/);
-    assert.match(prompt, /45%～60%/);
+    assert.match(prompt, /不固定每區插圖組數/);
+    assert.match(prompt, /不強套四等欄/);
     assert.match(prompt, /版型未通過/);
     assert.match(prompt, /條件限制/);
     assert.match(prompt, /交叉洩答/);
     assert.match(prompt, /書本封面/);
     assert.match(prompt, /兩個不同的教材線索/);
     assert.match(prompt, /inferenceEvidence/);
-    assert.match(prompt, /寬2.5公分、高0.7公分/);
-    assert.match(prompt, /未達標判定書寫空間未通過/);
+    assert.match(prompt, /依答案字數與年級調整/);
+    assert.match(prompt, /未實際試印不能宣稱書寫舒適度通過/);
     assert.match(prompt, /出圖前鎖定逐字題面/);
     assert.doesNotMatch(prompt, /sections 恰有三區|整份約16–24格|三部分整合在同一張/);
   }
@@ -143,8 +143,8 @@ test('legacy three-part quantities retain the original total after four-part mig
 test('student PDF verification preserves real scene art and measures handwriting fields', () => {
   const app = setup();
   const prompt = app.ids.get('student-pdf-check-prompt').value;
-  assert.match(prompt, /最低寬25mm、高7mm/);
-  assert.match(prompt, /每區至少3組原有情境插畫/);
+  assert.match(prompt, /不套統一大框/);
+  assert.match(prompt, /保留整張原圖與大場景構圖/);
   assert.match(prompt, /完整題句/);
   assert.match(prompt, /教師審核/);
   assert.doesNotMatch(prompt, /比對24句/);

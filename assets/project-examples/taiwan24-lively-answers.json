@@ -1,0 +1,806 @@
+{
+  "lessonTitle": "發現臺灣之美",
+  "grade": "五上",
+  "subject": "社會",
+  "sourcePages": "課本印刷92–97／PDF3–8",
+  "status": "digital_checks_passed_pending_teacher_review",
+  "teacher_review": "not_reviewed",
+  "sections": [
+    {
+      "title": "從好奇開始",
+      "plannedBlanks": 8,
+      "questions": [
+        {
+          "questionId": "1",
+          "questionText": "不只看臺灣特色的表面，還要追問形成的【　】。",
+          "answer": "原因",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷92頁",
+          "relationType": "因果",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "想真正認識臺灣特色，不只看表面，還要追問形成的【　】。"
+        },
+        {
+          "questionId": "2",
+          "questionText": "由「臺灣特色」聚焦「陶罐差異」，縮小了探究【　】。",
+          "answer": "範圍",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷92–93頁",
+          "relationType": "比較",
+          "inferenceEvidence": "把廣泛特色與具體陶罐主題相比，連結課文「進一步縮小研究範圍」。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "由「臺灣特色」聚焦「陶罐差異」，是在縮小探究【　】。"
+        },
+        {
+          "questionId": "3",
+          "questionText": "同是容器卻外觀不同，可探究當時的【　】觀念。",
+          "answer": "審美",
+          "acceptableAnswers": [
+            "美感"
+          ],
+          "sourceEvidence": "印刷93頁",
+          "relationType": "因果",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "同是容器卻有不同外觀，可思考當時人們的【　】觀念。"
+        },
+        {
+          "questionId": "4",
+          "questionText": "追問製作方法，是連結陶罐外觀與【　】。",
+          "answer": "技術",
+          "acceptableAnswers": [
+            "製作技術",
+            "工藝"
+          ],
+          "sourceEvidence": "印刷93頁",
+          "relationType": "關聯探究",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "從製作方式追問陶罐為何不同，是把外觀與【　】相連。"
+        },
+        {
+          "questionId": "5",
+          "questionText": "大議題拆成小疑問，再選一個作為研究【　】。",
+          "answer": "重點",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷93頁",
+          "relationType": "先後",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "把大議題拆成幾個具體疑問，再挑一個作為研究【　】。"
+        },
+        {
+          "questionId": "6",
+          "questionText": "只見外觀差異就認定唯一解釋，是證據不足的【　】。",
+          "answer": "判斷",
+          "acceptableAnswers": [
+            "臆斷",
+            "武斷判斷"
+          ],
+          "sourceEvidence": "印刷93、96頁",
+          "relationType": "條件",
+          "inferenceEvidence": "第93頁外觀差異只是起點，第96頁因果說法保留「可能」，故單一觀察不足以確定唯一解釋。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "只見外觀有別就認定唯一解釋，屬於證據不足的【　】。"
+        },
+        {
+          "questionId": "7",
+          "questionText": "走訪、閱讀和問人，都能【　】資訊。",
+          "answer": "蒐集",
+          "acceptableAnswers": [
+            "收集"
+          ],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "資訊定位",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "走訪、閱讀和問人，都能幫助我們【　】資訊。"
+        },
+        {
+          "questionId": "8",
+          "questionText": "比較不同時段的文化，可調網站的【　】軸。",
+          "answer": "時間",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "應用",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "比較不同時段的文化，可調整網站的【　】軸。"
+        }
+      ]
+    },
+    {
+      "title": "讓線索連起來",
+      "plannedBlanks": 8,
+      "questions": [
+        {
+          "questionId": "9",
+          "questionText": "想看出土物影像，先點選對應的【　】。",
+          "answer": "遺址",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "應用",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "想看出土物影像，應先點選對應的【　】。"
+        },
+        {
+          "questionId": "10",
+          "questionText": "第8、9題操作不同，工具要配合研究【　】。",
+          "answer": "目的",
+          "acceptableAnswers": [
+            "目標",
+            "需要"
+          ],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "比較",
+          "inferenceEvidence": "比較第94頁調節軸線查時段與點選地點查物品兩種功能，工具應配合欲查資訊。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "前兩題的操作用途不同，選工具應配合研究【　】。"
+        },
+        {
+          "questionId": "11",
+          "questionText": "圖書館可閱讀文獻，考古網站另有科普【　】。",
+          "answer": "影片",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷95頁",
+          "relationType": "資訊定位",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "線上圖書館可閱讀文獻，考古網站另提供科普【　】協助理解。"
+        },
+        {
+          "questionId": "12",
+          "questionText": "網路和圖書館的線索，可相互【　】。",
+          "answer": "補充",
+          "acceptableAnswers": [
+            "補足"
+          ],
+          "sourceEvidence": "印刷94–95頁",
+          "relationType": "比較",
+          "inferenceEvidence": "第94頁有問人、實地走訪、查資料，第95頁另有圖書館資源；多管道可互補，不能推成一定正確。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "同時使用網路與圖書館，比只用單一管道更能相互【　】。"
+        },
+        {
+          "questionId": "13",
+          "questionText": "想看資訊之間的連結，可整理成【　】圖。",
+          "answer": "概念",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "應用",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "想看資訊彼此如何連結，可整理成【　】圖。"
+        },
+        {
+          "questionId": "14",
+          "questionText": "從出土物談古人生活，還需其他資料【　】。",
+          "answer": "支持",
+          "acceptableAnswers": [
+            "佐證",
+            "印證"
+          ],
+          "sourceEvidence": "印刷94–96頁",
+          "relationType": "條件",
+          "inferenceEvidence": "第96頁要求用資料理解過去生活，並呈現數種出土物與可能解釋，單一物件不足以作廣泛斷言。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "從一件出土物談古人生活，還需找其他資料來【　】。"
+        },
+        {
+          "questionId": "15",
+          "questionText": "陶罐、陶偶、珠飾和鈴鐺，顯示器物的【　】。",
+          "answer": "多樣性",
+          "acceptableAnswers": [
+            "多元性"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "分類",
+          "inferenceEvidence": "第96頁例子同時包括容器、陶偶、珠飾、鈴鐺，由多種類型歸納器物多樣。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "除了陶罐，還有陶偶、珠飾與鈴鐺，顯示藝術品的【　】。"
+        },
+        {
+          "questionId": "16",
+          "questionText": "這些物品的出現，可能與工藝或對外【　】往來有關。",
+          "answer": "貿易",
+          "acceptableAnswers": [
+            "交易"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "因果",
+          "inferenceEvidence": "第96頁同時提出工藝發展與外地交流的可能關聯，非唯一或已證實因果。",
+          "is_integrated_inference": true,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "這些物品的出現，可能與工藝發展及居民和外地的【　】往來有關。"
+        }
+      ]
+    },
+    {
+      "title": "一起說一說",
+      "plannedBlanks": 8,
+      "questions": [
+        {
+          "questionId": "17",
+          "questionText": "「可能受周邊影響」尚非定論，應視為【　】。",
+          "answer": "推測",
+          "acceptableAnswers": [
+            "推論",
+            "有根據的假設"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "比較",
+          "inferenceEvidence": "辨識第96頁「可能」的語氣，屬推測與確定的辨別；不列入跨兩個獨立教材線索的題數。",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "「可能受周邊影響」尚非已確定事實，應視為【　】。"
+        },
+        {
+          "questionId": "18",
+          "questionText": "夥伴討論後形成共同看法，稱為【　】。",
+          "answer": "共識",
+          "acceptableAnswers": [
+            "共同結論"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "資訊定位",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "夥伴溝通討論後形成共同看法，可稱為【　】。"
+        },
+        {
+          "questionId": "19",
+          "questionText": "海報不只列發現，也要說清探究【　】。",
+          "answer": "歷程",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "比較",
+          "inferenceEvidence": "第97頁同時要求分享過程和結果，海報不只列最後發現。",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "海報不只列發現，也要讓人了解探究的【　】。"
+        },
+        {
+          "questionId": "20",
+          "questionText": "說明怎樣完成研究，比只秀作品更便於彼此【　】。",
+          "answer": "學習",
+          "acceptableAnswers": [
+            "交流"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "因果",
+          "inferenceEvidence": "第97頁分享過程與結果可獲建議、學更多，整合成呈現做法有助彼此學習，非外加歷史事實。",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "說明怎樣完成研究，比只展示最後作品更便於彼此【　】。"
+        },
+        {
+          "questionId": "21",
+          "questionText": "向師生與社區居民說明，可獲得不同【　】。",
+          "answer": "建議",
+          "acceptableAnswers": [
+            "回饋",
+            "意見"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "因果",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "向師生與社區居民說明，能獲得不同的【　】。"
+        },
+        {
+          "questionId": "22",
+          "questionText": "向他人呈現臺灣議題，還能引起對方的【　】。",
+          "answer": "興趣",
+          "acceptableAnswers": [
+            "關注"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "影響",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "向他人呈現臺灣議題，還能引起對方的【　】。"
+        },
+        {
+          "questionId": "23",
+          "questionText": "回顧時保留優點，也要改進【　】。",
+          "answer": "缺失",
+          "acceptableAnswers": [
+            "不足",
+            "缺點"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "先後",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "回顧時保留做得好的部分，也要改進【　】。"
+        },
+        {
+          "questionId": "24",
+          "questionText": "根據前題調整下次做法，才能持續【　】。",
+          "answer": "精進",
+          "acceptableAnswers": [
+            "進步",
+            "改進"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "先後",
+          "inferenceEvidence": "第97頁先自我檢討、保留優點和改進不足，再持續精進，屬前後行動關係。",
+          "is_integrated_inference": false,
+          "qaStatus": "依實圖逐句抄錄並人工核對；待教師審核",
+          "previous_question_text": "根據前題再調整下次做法，才能持續【　】。"
+        }
+      ]
+    }
+  ],
+  "primary_answer_text_leak_scan": {
+    "passed": true,
+    "scope": "完整鎖定題面＋區標題＋核心問題＋頁尾；實圖另行人工核對",
+    "hits": []
+  },
+  "independent_review_corrections": [
+    "10指向前兩題",
+    "11區分圖書館與考古網站",
+    "15區分容器與其他物品",
+    "16刪除無來源的時間變化，保留可能關聯",
+    "4改關聯探究，非雙向因果",
+    "12、15、16、20可接受答案按完整句法修正",
+    "17不列跨線索題"
+  ],
+  "field_geometry": [
+    {
+      "questionId": "1",
+      "rect_px": [
+        234,
+        407,
+        337,
+        434
+      ],
+      "rect_pt": [
+        132.21624478148289,
+        229.64660223159308,
+        190.41399355281936,
+        244.88114341157592
+      ],
+      "width_mm": 20.530872483221476,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "2",
+      "rect_px": [
+        253,
+        466,
+        347,
+        493
+      ],
+      "rect_pt": [
+        142.9517518363896,
+        262.9368959211852,
+        196.0642604238229,
+        278.17143710116807
+      ],
+      "width_mm": 18.736912751677853,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "3",
+      "rect_px": [
+        200,
+        530,
+        283,
+        558
+      ],
+      "rect_pt": [
+        113.00533742007084,
+        299.0484009404038,
+        159.90255244940025,
+        314.8471843863119
+      ],
+      "width_mm": 16.544295302013424,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "4",
+      "rect_px": [
+        178,
+        598,
+        274,
+        626
+      ],
+      "rect_pt": [
+        100.57475030386304,
+        337.4168750233235,
+        154.81731226549704,
+        353.21565846923164
+      ],
+      "width_mm": 19.135570469798658,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "5",
+      "rect_px": [
+        244,
+        664,
+        327,
+        693
+      ],
+      "rect_pt": [
+        137.86651165248642,
+        374.65686457439267,
+        184.76372668181583,
+        391.0198902862261
+      ],
+      "width_mm": 16.544295302013424,
+      "height_mm": 5.7725118483412325,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "6",
+      "rect_px": [
+        262,
+        732,
+        341,
+        759
+      ],
+      "rect_pt": [
+        148.0369920202928,
+        413.0253386573124,
+        192.6741003012208,
+        428.2598798372952
+      ],
+      "width_mm": 15.746979865771813,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "7",
+      "rect_px": [
+        111,
+        929,
+        218,
+        952
+      ],
+      "rect_pt": [
+        62.71796226813932,
+        524.1810650445946,
+        123.17581778787722,
+        537.1586371608762
+      ],
+      "width_mm": 21.328187919463087,
+      "height_mm": 4.578199052132701,
+      "teacher_font_pt": 7.412693807035704
+    },
+    {
+      "questionId": "8",
+      "rect_px": [
+        166,
+        982,
+        248,
+        1007
+      ],
+      "rect_pt": [
+        93.79443005865879,
+        554.0859051386349,
+        140.12661840088785,
+        568.1919617867671
+      ],
+      "width_mm": 16.34496644295302,
+      "height_mm": 4.976303317535545,
+      "teacher_font_pt": 8.261128579880818
+    },
+    {
+      "questionId": "9",
+      "rect_px": [
+        603,
+        382,
+        723,
+        410
+      ],
+      "rect_pt": [
+        340.7110923215136,
+        215.54054558346084,
+        408.51429477355606,
+        231.33932902936897
+      ],
+      "width_mm": 23.91946308724832,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "10",
+      "rect_px": [
+        648,
+        443,
+        758,
+        470
+      ],
+      "rect_pt": [
+        366.1372932410295,
+        249.95932380490353,
+        428.29022882206846,
+        265.1938649848864
+      ],
+      "width_mm": 21.926174496644297,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "11",
+      "rect_px": [
+        622,
+        585,
+        747,
+        613
+      ],
+      "rect_pt": [
+        351.4465993764203,
+        330.0817255662947,
+        422.07493526396456,
+        345.8805090122029
+      ],
+      "width_mm": 24.916107382550337,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "12",
+      "rect_px": [
+        527,
+        645,
+        644,
+        674
+      ],
+      "rect_pt": [
+        297.76906410188667,
+        363.9362615218121,
+        363.8771864926281,
+        380.29928723364554
+      ],
+      "width_mm": 23.321476510067114,
+      "height_mm": 5.7725118483412325,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "13",
+      "rect_px": [
+        799,
+        836,
+        876,
+        862
+      ],
+      "rect_pt": [
+        451.456322993183,
+        471.70653431354253,
+        494.96337789991026,
+        486.3768332276001
+      ],
+      "width_mm": 15.348322147651007,
+      "height_mm": 5.1753554502369665,
+      "teacher_font_pt": 8.685345966303377
+    },
+    {
+      "questionId": "14",
+      "rect_px": [
+        809,
+        867,
+        891,
+        893
+      ],
+      "rect_pt": [
+        457.10658986418656,
+        489.1980445572266,
+        503.4387782064156,
+        503.8683434712841
+      ],
+      "width_mm": 16.34496644295302,
+      "height_mm": 5.1753554502369665,
+      "teacher_font_pt": 8.685345966303334
+    },
+    {
+      "questionId": "15",
+      "rect_px": [
+        827,
+        898,
+        907,
+        924
+      ],
+      "rect_pt": [
+        467.2770702319929,
+        506.68955480091057,
+        512.4792052000213,
+        521.359853714968
+      ],
+      "width_mm": 15.946308724832214,
+      "height_mm": 5.1753554502369665,
+      "teacher_font_pt": 8.685345966303291
+    },
+    {
+      "questionId": "16",
+      "rect_px": [
+        505,
+        953,
+        620,
+        979
+      ],
+      "rect_pt": [
+        285.3384769856789,
+        537.7228794268015,
+        350.3165460022196,
+        552.3931783408591
+      ],
+      "width_mm": 22.92281879194631,
+      "height_mm": 5.1753554502369665,
+      "teacher_font_pt": 8.68534596630342
+    },
+    {
+      "questionId": "17",
+      "rect_px": [
+        1091,
+        405,
+        1217,
+        432
+      ],
+      "rect_pt": [
+        616.4441156264865,
+        228.5181176997425,
+        687.6374782011311,
+        243.75265887972535
+      ],
+      "width_mm": 25.115436241610738,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "18",
+      "rect_px": [
+        1332,
+        434,
+        1439,
+        462
+      ],
+      "rect_pt": [
+        752.6155472176717,
+        244.88114341157592,
+        813.0734027374097,
+        260.679926857484
+      ],
+      "width_mm": 21.328187919463087,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "19",
+      "rect_px": [
+        1306,
+        661,
+        1422,
+        689
+      ],
+      "rect_pt": [
+        737.9248533530625,
+        372.9641377766168,
+        803.4679490567037,
+        388.7629212225249
+      ],
+      "width_mm": 23.12214765100671,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    },
+    {
+      "questionId": "20",
+      "rect_px": [
+        990,
+        717,
+        1107,
+        743
+      ],
+      "rect_pt": [
+        559.3764202293506,
+        404.56170466843304,
+        625.484542620092,
+        419.23200358249056
+      ],
+      "width_mm": 23.321476510067114,
+      "height_mm": 5.1753554502369665,
+      "teacher_font_pt": 8.685345966303334
+    },
+    {
+      "questionId": "21",
+      "rect_px": [
+        1305,
+        745,
+        1416,
+        772
+      ],
+      "rect_pt": [
+        737.3598266659623,
+        420.36048811434114,
+        800.0777889341016,
+        435.595029294324
+      ],
+      "width_mm": 22.125503355704698,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "22",
+      "rect_px": [
+        1341,
+        777,
+        1446,
+        804
+      ],
+      "rect_pt": [
+        757.700787401575,
+        438.41624062395044,
+        817.0285895471121,
+        453.6507818039333
+      ],
+      "width_mm": 20.92953020134228,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.10956335272589
+    },
+    {
+      "questionId": "23",
+      "rect_px": [
+        1275,
+        927,
+        1390,
+        954
+      ],
+      "rect_pt": [
+        720.4090260529516,
+        523.0525805127439,
+        785.3870950694924,
+        538.2871216927268
+      ],
+      "width_mm": 22.92281879194631,
+      "height_mm": 5.374407582938389,
+      "teacher_font_pt": 9.109563352725933
+    },
+    {
+      "questionId": "24",
+      "rect_px": [
+        1328,
+        959,
+        1443,
+        987
+      ],
+      "rect_pt": [
+        750.3554404692703,
+        541.1083330223532,
+        815.3335094858111,
+        556.9071164682614
+      ],
+      "width_mm": 22.92281879194631,
+      "height_mm": 5.57345971563981,
+      "teacher_font_pt": 9.2
+    }
+  ],
+  "layout_method": "完整生成圖直接封裝單頁PDF，沒有欄位重排、沒有題文另排；教師僅在原框內疊字。",
+  "style": "三大場景，彎曲分區，句中短框，構圖隨概念變化；不採每圖兩題的重複卡片"
+}
