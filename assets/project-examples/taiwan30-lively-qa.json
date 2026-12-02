@@ -23,5 +23,10 @@
   "hashes": {
     "發現臺灣之美-活潑30格-學生版.pdf": "e1f83f614f902f1c2b3ddd23ecff8fe0db91d401ac4a8f61eff7c89e2950f63c",
     "發現臺灣之美-活潑30格-教師答案版.pdf": "3a43588051be5c99fdc7f5789dbb893e4501f84d260b3c78a1792bfdab5161f6"
+  },
+  "web_chatgpt_review": {
+    "status": "completed_no_substantive_errors_found",
+    "date": "2026-12-03",
+    "scope": "本輪30格學生PDF/PNG、教師PDF、答案JSON、教材92–97頁；可作數位範例，未完成教師審核及試印"
   }
 }
