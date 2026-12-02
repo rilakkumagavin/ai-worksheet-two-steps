@@ -36,7 +36,7 @@ function setup(saved = {}) {
 }
 
 test('Chinese sample uses ten actual question rows, clears previous QA and retains source caveat', () => {
-  const app = setup({qaVersion:3, phonetic:"grade", checks:{blanks:true}, plan});
+  const app = setup({qaVersion:4, phonetic:"grade", checks:{blanks:true}, plan});
   assert.equal(app.ids.get('qa-count').textContent, '已確認 1／8 項');
   app.click('load-chinese-example');
   assert.equal(app.ids.get('blankAmount').value, '10');
@@ -102,4 +102,33 @@ test('direct production includes selected values and skips the confirmation flow
   assert.match(app.ids.get('chatgpt-pdf-prompt').value, /教師逐關確認/);
   app.run("state.directSubject = ''; render()");
   assert.equal(app.ids.get('copy-direct-prompt').disabled, true);
+});
+
+test('every student route requires illustrated scenes and detailed upper-grade content', () => {
+  const app = setup({grade:'high', material:'教材分析', lesson:'測試課', pages:'課本1–4頁', quickBlankAmount:'28', directGrade:'5', directSubject:'社會'});
+  for (const id of ['image-prompt','chatgpt-pdf-prompt','direct-prompt']) {
+    const prompt = app.ids.get(id).value;
+    assert.match(prompt, /24格.*28–32格/s);
+    assert.match(prompt, /每區至少3組/);
+    assert.match(prompt, /45%～60%/);
+    assert.match(prompt, /版型未通過/);
+    assert.match(prompt, /條件限制/);
+    assert.doesNotMatch(prompt, /sections 恰有三區|整份約16–24格|三部分整合在同一張/);
+  }
+});
+
+test('four-section plans and per-part totals agree without silently dropping questions', () => {
+  const app = setup({qaVersion:4, subject:'社會', lesson:'家鄉在哪裡', pages:'課本10–17頁', material:'課本分析', blankMode:'exact', blankAmount:'4', countBasis:'per_part'});
+  app.run(`const fourPlan=JSON.parse(${JSON.stringify(plan)}); const all=fourPlan.sections.flatMap(s=>s.questions); fourPlan.sections=Array.from({length:4},(_,i)=>({title:'第'+(i+1)+'區',plannedBlanks:4,questions:all.slice(i*4,i*4+4)})); state.plan=JSON.stringify(fourPlan); render();`);
+  assert.match(app.ids.get('image-prompt').value, /四部分共16格/);
+  assert.equal(app.ids.get('copy-image').disabled, false);
+  app.run("state.blankAmount='5'; render()");
+  assert.equal(app.ids.get('copy-image').disabled, true);
+});
+
+test('legacy three-part quantities retain the original total after four-part migration', () => {
+  const app = setup({qaVersion:3, countBasis:'per_part', blankMode:'exact', blankAmount:'6', checks:{blanks:true}});
+  assert.equal(app.ids.get('blankAmount').value, '18');
+  assert.equal(app.ids.get('countBasis').value, 'whole_sheet');
+  assert.equal(app.ids.get('qa-count').textContent, '已確認 0／8 項');
 });
