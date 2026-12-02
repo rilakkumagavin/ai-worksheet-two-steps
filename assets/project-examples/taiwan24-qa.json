@@ -1,0 +1,39 @@
+{
+  "status": "passed_automated_checks_and_local_visual_review",
+  "paper_mm": [
+    297,
+    210
+  ],
+  "student_pages": 1,
+  "teacher_pages": 1,
+  "question_count": 24,
+  "group_distribution": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "scene_count": 12,
+  "all_primary_answers_absent_from_student_text": true,
+  "all_complete_question_text_present": true,
+  "all_teacher_answers_present": true,
+  "field_width_mm": 41.0,
+  "field_height_mm": 7.5,
+  "teacher_pixel_changes_outside_fields": 0,
+  "integrated_reasoning_rows": 7,
+  "visual_review": "兩份最終PNG逐格對照，無漏句、裁切、文字重疊；12組情境仍保留。",
+  "teacher_review": "not_reviewed",
+  "physical_print_trial": "not_performed",
+  "limitations": [
+    "示意插畫不作精確考古復原",
+    "28–32格尚未以本課同版實測",
+    "網站提示詞需要出圖後核對與必要的精確PDF排版，不保證一次生成全通過"
+  ],
+  "學生版_sha256": "1d91b7a4252142baacf780dfaa8b56b883cd8ec140d13d2b7255bb5b5460ca1c",
+  "教師答案版_sha256": "8a5db055cb6f16f5a03c2b1cf0bf53ca222ac08486d8e67db121ef05904a42b0",
+  "independent_browser_review": "passed_after_corrections",
+  "independent_review_rounds": 2,
+  "body_font_pt": 10.5,
+  "native_pdf_student_render_unchanged_after_font_subsetting": true,
+  "note": "網頁ChatGPT重新讀取複核修正版附件，未再發現必須修正的實質錯誤；此為數位檔案複核，非教師核准或實體試印。"
+}

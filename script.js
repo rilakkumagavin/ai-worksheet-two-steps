@@ -76,7 +76,7 @@ function validateWorksheet(settings) {
     const texts = new Set();
     let planned = 0;
     let countRelations = 0;
-    const relations = ['比較','分類','因果','先後','條件','應用','雙向影響'];
+    const relations = ['比較','分類','因果','先後','條件','應用','雙向影響','關聯探究'];
     for (const [i, section] of plan.sections.entries()) {
       if (!Array.isArray(section?.questions) || !section.questions.length || section.questions.length !== section.plannedBlanks) {
         errors.push(`第${i + 1}區的預定格數與題目數不符。`);
@@ -159,11 +159,11 @@ function mapRule() {
 }
 
 function writingSpaceRule() {
-  return '按A4實際印刷尺寸規劃：每個空格至少可寫4個中文字，寬約3.5公分以上。理由題至少留兩行，每行高度至少1公分。以實圖換算印刷尺寸逐格檢查，空間不足先調整單頁配置，仍不足須請教師調整格數，不自行拆頁。';
+  return '按A4實際印刷尺寸規劃，正文作答框外尺寸至少寬2.5公分、高0.7公分；為保留生成誤差，出圖目標採寬約3.5～4公分、高約0.9～1公分，不把最低值當成縮框目標。優先把框安排在相應題句的下一行，必要的後接詞仍跟在框旁，勿擠在長句末尾縮成小框。較長答案另加寬。每框留內距，不能為圖像面積或湊格數壓成小格。以1491×1055px橫式原圖為例，框至少約126×36px；其他尺寸按比例換算，不硬套像素值。24格時優先每區3組情境、每組2句2框，避免為每題另畫一張圖而壓縮空格。每句保持完整，去除冗餘裝飾與分隔線，必要時把空格換行，不縮框。理由題至少留兩行，每行高度約1公分。以實圖換算印刷尺寸逐格記錄最小框寬高；未達標判定書寫空間未通過，不能只口頭宣稱足夠，也不把300DPI標籤當成已試印。空間不足先調整單頁配置，仍不足須請教師調整格數，不自行減題或拆頁。';
 }
 
 function sectionQaRule() {
-  return '逐格檢查題目是否練習所在區的概念。放錯區的題目要移區或改寫，並記錄調整。底部觀念串聯的每段箭頭，都要能在對應區找到至少一格作為支持。';
+  return '逐格檢查題目是否練習所在區的概念。每組情境若配兩題，須分別指出能支持兩題的具體線索；只支持其中一題就補畫另一項線索，不因同區就認定相關。工具用途比較要看得到兩種操作，合作題要有互動，前後改進題要有變化或循環。放錯區的題目要移區或改寫，並記錄調整。底部觀念串聯的每段箭頭，都要能在對應區找到至少一格作為支持。';
 }
 
 function teacherOverlayRule() {
@@ -189,6 +189,7 @@ function visualWorksheetRule() {
 禁止把每區做成「標題下面一個小圖示＋下方整欄連續文字填空」；禁止三個空蕩大矩形、題題橫線分隔、像考卷表格的等高列；禁止把插圖集中於區頂或頁角當裝飾。不得用HTML表格、SVG幾何圖示或程式繪製簡單框線冒充情境插畫。
 題句放在對應插圖旁或下方，每句保留完整概念與條件，空格融入句子，不把所有空格排成一串獨立題單。用清楚繁體中文字、適合列印的線條與可書寫空格。每區至少一題必須讀取圖中比較、操作或順序線索才能答。插圖不能直接印出待填詞語；依線索思考不等於洩漏文字答案。學生圖不印B01或Q01等內部代碼。
 出圖前先列每區的場景配置與各場景對應題目；將真正送入圖片工具的指令寫成場景構圖、完整學生題句與留白位置，答案表及製作規則不印到圖上。圖像工具不可用就回報未出圖，不用文字題單替代。出圖後若仍是小圖示加題單，判定版型未通過並修正，不以格數正確當成完成。
+若整頁生圖反覆漏字、改掉後接詞或框尺寸不合格，改用「保留情境插畫＋精確PDF排版」：保留每區至少3組已生成的真實情境插畫，以PDF裁切視窗重用場景；另外用原生繁體中文字與固定尺寸作答框精確排入各場景旁。禁止只留每區一個小圖示，再把題目排成整欄文字；禁止用幾何圖示代替已生成插畫。重新排版須完整保留題句的前文、後接詞、限定語、格數及來源，不把「觀念／資訊／軸／圖／往來」等後接詞漏掉。PDF是精確排版成品，PNG由同一PDF渲染，二者內容一致；插畫原圖保留，不把低解析圖放大後宣稱增加細節。
 ${bwRule()}
 ${mapRule()}
 ${writingSpaceRule()}
@@ -196,15 +197,15 @@ ${writingSpaceRule()}
 }
 
 function planningDataRule() {
-  return '先另外交結構化 JSON，再出圖。工作表欄位：worksheetId、grade、subject、publisher、lessonTitle、sourcePages、learningGoal、coreQuestion、sections。sections 預設四區，明確指定的三區底稿可保留三區；每部分各計時必須四區，各有 title、plannedBlanks、questions。每題一格，記 questionId、questionText、answer、acceptableAnswers（及評分標準）、sourceEvidence（未知標待查）、relationType（比較／分類／因果／先後／條件／應用／雙向影響／資訊定位）、inferenceEvidence（跨線索題逐一列來源線索）、reasoningSteps（推理過程）、illustrationPurpose、illustrationConstraints、answerLeakRisk、qaStatus。題目資料與學生版出圖指令分開，答案和內部代碼只在教師資料出現。逐格檢查題數、重複、來源、洩答，題意或來源不足的題目先待查，勿當作定稿。';
+  return '先另外交結構化 JSON，再出圖。工作表欄位：worksheetId、grade、subject、publisher、lessonTitle、sourcePages、learningGoal、coreQuestion、sections。sections 預設四區，明確指定的三區底稿可保留三區；每部分各計時必須四區，各有 title、plannedBlanks、questions。每題一格，記 questionId、questionText、answer、acceptableAnswers（及評分標準）、sourceEvidence（未知標待查）、relationType（比較／分類／因果／先後／條件／應用／雙向影響／關聯探究／資訊定位）、inferenceEvidence（跨線索題逐一列來源線索）、reasoningSteps（推理過程）、illustrationPurpose、illustrationConstraints、answerLeakRisk、qaStatus。題目資料與學生版出圖指令分開，答案和內部代碼只在教師資料出現。逐格檢查題數、重複、來源、洩答，題意或來源不足的題目先待查，勿當作定稿。';
 }
 
 function reasoningDepthRule() {
-  return '高年級的關聯題不能只在JSON貼上「因果／推論」標籤：逐題寫出學生必須結合的線索、推理步驟與可接受答案。至少四分之一題要指出兩個不同的教材線索及其關係；若只要從相鄰一句抄名詞，不計入跨線索題。推論與課文明示分開記錄，合理同義表述可接受；「可能」不改成必然，不能把陶罐外觀差異直接當成已證實的唯一歷史原因。主幹概念、工具用途、教材例子、比較與探究歷程均須覆蓋；加題不能只挖書名或術語。';
+  return '高年級的關聯題不能只在JSON貼上「因果／推論」標籤：逐題寫出學生必須結合的線索、推理步驟與可接受答案。至少四分之一題要指出兩個不同的教材線索及其關係；若只要從相鄰一句抄名詞，不計入跨線索題。推論與課文明示分開記錄，合理同義表述可接受；「可能」不改成必然，不能把陶罐外觀差異直接當成已證實的唯一歷史原因。主幹概念、工具用途、教材例子、比較與探究歷程均須覆蓋；加題不能只挖書名或術語。出圖前鎖定逐字題面與空格，完成全頁交叉洩答檢查後，不在圖片工具內自由改題。把學生完整題面與教師答案資料分開，圖片工具只接收學生題面、場景與禁止洩答規則；若附教師答案僅供核對，明示不可印入。不得為湊題加入已排除頁面的資訊。';
 }
 
 function acceptanceRule() {
-  return '分三類報告 QA。A 程式檢查題數、分配、重題、題幹答案與來源欄位，以及 PNG、PDF 可開啟、頁數和尺寸。B 看實圖逐格核對格數、文字、黑白印刷、關係、洩答、書寫空間與師生同圖。C 教師確認教材與程度適切、推論有證據、實際試印及學生試作。A 通過不可勾選 B 或 C。沒有實圖工具時交人工清單，未驗一律標待確認。';
+  return '分三類報告 QA。A 程式檢查題數、分配、重題、題幹答案與來源欄位，以及 PNG、PDF 可開啟、頁數和尺寸。B 看實圖逐格核對格數、完整前後文、黑白印刷、關係、洩答、書寫空間與師生同圖；所有可接受答案須代回整句，避免相互互補等贅詞或語意不通。資料工具各自提供的資源不可混為一談；集合種類不能誤寫為歷史上增加；一般關聯不等於雙向因果。跨線索題要保守計數，單靠可能等語氣辨識不列為兩個獨立線索。C 教師確認教材與程度適切、推論有證據、實際試印及學生試作。A 通過不可勾選 B 或 C。沒有實圖工具時交人工清單，未驗一律標待確認。';
 }
 function imagePrompt(){if(!state.material.trim() || validateWorksheet(state).length)return '';return `【學生圖製作指令，待教師審核】
 ${reviewRule()}
@@ -272,7 +273,15 @@ ${teacherOverlayRule()}
 另列逐格答案表：教學部分、題號或出現順序、完整實圖題幹、圖上位置、答案、可接受說法、教材頁碼／核對線索、QA狀態。
 學生圖、教師圖分別等比例嵌入PDF，多頁按順序合併，不拉伸、不裁切，學生PDF不混入答案。核對頁數、尺寸、可開啟、格數、各部分分配、答案及來源。無工具時說明未完成部分，不冒稱完成。
 全部標待教師審核；QA區分已機器核查、尚待人工核查、未通過。未試印、學生試作、教師確認如實列未完成。`;}
+function studentPdfCheckPrompt(){return `請檢查本對話已完成的學生圖、原教材與定稿題目，完成可列印的學生PDF，先不要製作教師答案圖。
+1. 逐格抄錄實圖完整題句，核對原題與來源；檢查總格數、分區、錯字、後接詞及限定語，不能只核對名詞。先掃描全頁交叉洩答。
+2. 將學生圖依比例換算成單頁A4，逐格列出框的實際寬高。最低寬25mm、高7mm，長答案加寬；像素、DPI或自述不能代替實際尺寸。未達標要修正，不標通過。
+3. 若文字、空格不合格而插畫已正確，不再反覆自由重畫整張。保留每區至少3組原有情境插畫，用PDF裁切視窗重用場景，再以精確繁體文字與固定框排回相應場景旁；每組搭配1～2題。版型仍是情境圖文整合，不能退回小圖示＋題目清單。原圖保留，所有改字與重新排版另列紀錄。
+${bankRule()}
+${writingSpaceRule()}
+4. 交付學生PNG、單頁A4學生PDF、逐格答案與來源JSON、QA。PNG從同一PDF渲染，兩者須相符；以可提取文字比對本次定稿的全部完整題面，再渲染目視查裁切、疊字與字形。未親自讀取或檢查的項目寫未完成，不憑前文宣稱通過。未紙本試印、學生試作與教師核准仍標待教師審核。`;}
 function render(){$('blankAmount').disabled=state.blankMode!=='exact';$('countBasis').disabled=state.blankMode!=='exact';const pdfPrompt = chatgptPdfPrompt();
+  $('student-pdf-check-prompt').value=studentPdfCheckPrompt();
   $('chatgpt-pdf-prompt').value = pdfPrompt;
   const directPrompt = chatgptPdfPrompt(true);
   $('direct-prompt').value = directPrompt;
@@ -329,7 +338,7 @@ $('clear').addEventListener('click',()=>{if(!window.confirm('清除目前瀏覽�
 render();switchStep(state.step);if(!storageAvailable)$('save-status').textContent='儲存不可用，請匯出製作包';
 
 
-const projectExamples = {"science": {"title": "四上自然｜地表環境會變動嗎？・進階版", "description": "單張12格（4＋4＋4）。比較實驗條件、區分觀察與原因，再用證據推論環境影響。來源：活動2，課本18–22頁。待教師審核。"}, "chinese": {"title": "四上國語｜奶奶的排骨粥・進階版", "description": "單張12格（4＋4＋4）。連讀不同時期，找出對比、動作線索與祖孫情感。來源：第2課正文15–17頁；合理推論可有不同說法。待教師審核。"}, "hometown": {"title": "四上社會｜家鄉在哪裡・新設計", "description": "教學影片中的單張16格設計：找到家鄉、讀懂地圖、用電子地圖探索。第3題用語及示意地圖輪廓仍待教師核對。"}};
+const projectExamples = {"taiwan24": {"title": "五上社會｜發現臺灣之美・24格", "description": "單張A4、四區各6格、12組情境圖文。依課本92–97頁整理；保留條件、工具比較與有據推論。每框41×7.5毫米，提供學生與同圖教師PDF。待教師審核。", "qaHref": "./範例/高年級24格-實測驗收-20261203.html"}, "science": {"title": "四上自然｜地表環境會變動嗎？・進階版", "description": "單張12格（4＋4＋4）。比較實驗條件、區分觀察與原因，再用證據推論環境影響。來源：活動2，課本18–22頁。待教師審核。"}, "chinese": {"title": "四上國語｜奶奶的排骨粥・進階版", "description": "單張12格（4＋4＋4）。連讀不同時期，找出對比、動作線索與祖孫情感。來源：第2課正文15–17頁；合理推論可有不同說法。待教師審核。"}, "hometown": {"title": "四上社會｜家鄉在哪裡・新設計", "description": "教學影片中的單張16格設計：找到家鄉、讀懂地圖、用電子地圖探索。第3題用語及示意地圖輪廓仍待教師核對。"}};
 let comparisonVersion='student';
 function renderComparison() {
   const key = Object.hasOwn(projectExamples, $('example-subject').value) ? $('example-subject').value : 'science';
@@ -340,6 +349,7 @@ function renderComparison() {
   const imagePath = item.pages ? `${base}-${page}.png` : `${base}.png`;
   $('example-page-control').hidden = !item.pages;
   $('preview-qa').hidden = false;
+  $('preview-qa-link').href = item.qaHref || './範例/新設計進階範例-20261107.md';
   $('preview-image').src = imagePath;
   $('preview-image').alt = item.title + '・' + label + (item.pages ? `・第${page}頁` : '');
   $('preview-open').href = imagePath;

@@ -1,0 +1,907 @@
+{
+  "lessonTitle": "發現臺灣之美",
+  "grade": "五上",
+  "subject": "社會",
+  "sourcePages": "課本印刷92–97／PDF3–8",
+  "status": "native_pdf_layout_verified_pending_browser_review",
+  "teacher_review": "not_reviewed",
+  "sections": [
+    {
+      "title": "走近事物開始追問",
+      "plannedBlanks": 6,
+      "questions": [
+        {
+          "questionId": "1",
+          "questionText": "想真正認識臺灣特色，不只看表面，還要追問形成的【　】。",
+          "answer": "原因",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷92頁",
+          "relationType": "因果",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "2",
+          "questionText": "由「臺灣特色」聚焦「陶罐差異」，是在縮小探究【　】。",
+          "answer": "範圍",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷92–93頁",
+          "relationType": "比較",
+          "inferenceEvidence": "把廣泛特色與具體陶罐主題相比，連結課文「進一步縮小研究範圍」。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "3",
+          "questionText": "同是容器卻有不同外觀，可思考當時人們的【　】觀念。",
+          "answer": "審美",
+          "acceptableAnswers": [
+            "美感"
+          ],
+          "sourceEvidence": "印刷93頁",
+          "relationType": "因果",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "4",
+          "questionText": "從製作方式追問陶罐為何不同，是把外觀與【　】相連。",
+          "answer": "技術",
+          "acceptableAnswers": [
+            "製作技術",
+            "工藝"
+          ],
+          "sourceEvidence": "印刷93頁",
+          "relationType": "關聯探究",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "5",
+          "questionText": "把大議題拆成幾個具體疑問，再挑一個作為研究【　】。",
+          "answer": "重點",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷93頁",
+          "relationType": "先後",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "6",
+          "questionText": "只見外觀有別就認定唯一解釋，屬於證據不足的【　】。",
+          "answer": "判斷",
+          "acceptableAnswers": [
+            "臆斷",
+            "武斷判斷"
+          ],
+          "sourceEvidence": "印刷93、96頁",
+          "relationType": "條件",
+          "inferenceEvidence": "第93頁外觀差異只是起點，第96頁因果說法保留「可能」，故單一觀察不足以確定唯一解釋。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        }
+      ]
+    },
+    {
+      "title": "選工具找線索",
+      "plannedBlanks": 6,
+      "questions": [
+        {
+          "questionId": "7",
+          "questionText": "走訪、閱讀和問人，都能幫助我們【　】資訊。",
+          "answer": "蒐集",
+          "acceptableAnswers": [
+            "收集"
+          ],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "資訊定位",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "8",
+          "questionText": "比較不同時段的文化，可調整網站的【　】軸。",
+          "answer": "時間",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "應用",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "9",
+          "questionText": "想看出土物影像，應先點選對應的【　】。",
+          "answer": "遺址",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "應用",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "10",
+          "questionText": "前兩題的操作用途不同，選工具應配合研究【　】。",
+          "answer": "目的",
+          "acceptableAnswers": [
+            "目標",
+            "需要"
+          ],
+          "sourceEvidence": "印刷94頁",
+          "relationType": "比較",
+          "inferenceEvidence": "比較第94頁調節軸線查時段與點選地點查物品兩種功能，工具應配合欲查資訊。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "11",
+          "questionText": "線上圖書館可閱讀文獻，考古網站另提供科普【　】協助理解。",
+          "answer": "影片",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷95頁",
+          "relationType": "資訊定位",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "12",
+          "questionText": "同時使用網路與圖書館，比只用單一管道更能相互【　】。",
+          "answer": "補充",
+          "acceptableAnswers": [
+            "補足"
+          ],
+          "sourceEvidence": "印刷94–95頁",
+          "relationType": "比較",
+          "inferenceEvidence": "第94頁有問人、實地走訪、查資料，第95頁另有圖書館資源；多管道可互補，不能推成一定正確。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        }
+      ]
+    },
+    {
+      "title": "連起線索想一想",
+      "plannedBlanks": 6,
+      "questions": [
+        {
+          "questionId": "13",
+          "questionText": "想看資訊彼此如何連結，可整理成【　】圖。",
+          "answer": "概念",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "應用",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "14",
+          "questionText": "從一件出土物談古人生活，還需找其他資料來【　】。",
+          "answer": "支持",
+          "acceptableAnswers": [
+            "佐證",
+            "印證"
+          ],
+          "sourceEvidence": "印刷94–96頁",
+          "relationType": "條件",
+          "inferenceEvidence": "第96頁要求用資料理解過去生活，並呈現數種出土物與可能解釋，單一物件不足以作廣泛斷言。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "15",
+          "questionText": "除了陶罐，還有陶偶、珠飾與鈴鐺，顯示藝術品的【　】。",
+          "answer": "多樣性",
+          "acceptableAnswers": [
+            "多元性"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "分類",
+          "inferenceEvidence": "第96頁例子同時包括容器、陶偶、珠飾、鈴鐺，由多種類型歸納器物多樣。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "16",
+          "questionText": "這些物品的出現，可能與工藝發展及居民和外地的【　】往來有關。",
+          "answer": "貿易",
+          "acceptableAnswers": [
+            "交易"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "因果",
+          "inferenceEvidence": "第96頁同時提出工藝發展與外地交流的可能關聯，非唯一或已證實因果。",
+          "is_integrated_inference": true,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "17",
+          "questionText": "「可能受周邊影響」尚非已確定事實，應視為【　】。",
+          "answer": "推測",
+          "acceptableAnswers": [
+            "推論",
+            "有根據的假設"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "比較",
+          "inferenceEvidence": "辨識第96頁「可能」的語氣，屬推測與確定的辨別；不列入跨兩個獨立教材線索的題數。",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "18",
+          "questionText": "夥伴溝通討論後形成共同看法，可稱為【　】。",
+          "answer": "共識",
+          "acceptableAnswers": [
+            "共同結論"
+          ],
+          "sourceEvidence": "印刷96頁",
+          "relationType": "資訊定位",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        }
+      ]
+    },
+    {
+      "title": "說出發現再想一想",
+      "plannedBlanks": 6,
+      "questions": [
+        {
+          "questionId": "19",
+          "questionText": "海報不只列發現，也要讓人了解探究的【　】。",
+          "answer": "歷程",
+          "acceptableAnswers": [],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "比較",
+          "inferenceEvidence": "第97頁同時要求分享過程和結果，海報不只列最後發現。",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "20",
+          "questionText": "說明怎樣完成研究，比只展示最後作品更便於彼此【　】。",
+          "answer": "學習",
+          "acceptableAnswers": [
+            "交流"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "因果",
+          "inferenceEvidence": "第97頁分享過程與結果可獲建議、學更多，整合成呈現做法有助彼此學習，非外加歷史事實。",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "21",
+          "questionText": "向師生與社區居民說明，能獲得不同的【　】。",
+          "answer": "建議",
+          "acceptableAnswers": [
+            "回饋",
+            "意見"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "因果",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "22",
+          "questionText": "向他人呈現臺灣議題，還能引起對方的【　】。",
+          "answer": "興趣",
+          "acceptableAnswers": [
+            "關注"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "影響",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "23",
+          "questionText": "回顧時保留做得好的部分，也要改進【　】。",
+          "answer": "缺失",
+          "acceptableAnswers": [
+            "不足",
+            "缺點"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "先後",
+          "inferenceEvidence": "",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        },
+        {
+          "questionId": "24",
+          "questionText": "根據前題再調整下次做法，才能持續【　】。",
+          "answer": "精進",
+          "acceptableAnswers": [
+            "進步",
+            "改進"
+          ],
+          "sourceEvidence": "印刷97頁",
+          "relationType": "先後",
+          "inferenceEvidence": "第97頁先自我檢討、保留優點和改進不足，再持續精進，屬前後行動關係。",
+          "is_integrated_inference": false,
+          "qaStatus": "題面及來源已比對，印刷尺寸待驗收"
+        }
+      ]
+    }
+  ],
+  "primary_answer_text_leak_scan": {
+    "passed": true,
+    "scope": "完整鎖定題面＋區標題＋核心問題＋頁尾；實圖另行人工核對",
+    "hits": []
+  },
+  "independent_review_corrections": [
+    "10指向前兩題",
+    "11區分圖書館與考古網站",
+    "15區分容器與其他物品",
+    "16刪除無來源的時間變化，保留可能關聯",
+    "4改關聯探究，非雙向因果",
+    "12、15、16、20可接受答案按完整句法修正",
+    "17不列跨線索題"
+  ],
+  "field_geometry": [
+    {
+      "questionId": "1",
+      "rect_pt": [
+        26.92913385826772,
+        176.48188976377952,
+        143.14960629921262,
+        197.74173228346456
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "2",
+      "rect_pt": [
+        26.92913385826772,
+        229.2283464566929,
+        143.14960629921262,
+        250.48818897637793
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "3",
+      "rect_pt": [
+        26.92913385826772,
+        330.0251968503937,
+        143.14960629921262,
+        351.2850393700787
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "4",
+      "rect_pt": [
+        26.92913385826772,
+        382.7716535433071,
+        143.14960629921262,
+        404.0314960629921
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "5",
+      "rect_pt": [
+        26.92913385826772,
+        483.5685039370079,
+        143.14960629921262,
+        504.82834645669294
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "6",
+      "rect_pt": [
+        26.92913385826772,
+        536.3149606299213,
+        143.14960629921262,
+        557.5748031496064
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "7",
+      "rect_pt": [
+        229.96062992125985,
+        176.48188976377952,
+        346.18110236220474,
+        197.74173228346456
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "8",
+      "rect_pt": [
+        229.96062992125985,
+        229.2283464566929,
+        346.18110236220474,
+        250.48818897637793
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "9",
+      "rect_pt": [
+        229.96062992125985,
+        330.0251968503937,
+        346.18110236220474,
+        351.2850393700787
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "10",
+      "rect_pt": [
+        229.96062992125985,
+        382.7716535433071,
+        346.18110236220474,
+        404.0314960629921
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "11",
+      "rect_pt": [
+        229.96062992125985,
+        483.5685039370079,
+        346.18110236220474,
+        504.82834645669294
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "12",
+      "rect_pt": [
+        229.96062992125985,
+        536.3149606299213,
+        346.18110236220474,
+        557.5748031496064
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "13",
+      "rect_pt": [
+        432.992125984252,
+        176.48188976377952,
+        549.2125984251969,
+        197.74173228346456
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "14",
+      "rect_pt": [
+        432.992125984252,
+        229.2283464566929,
+        549.2125984251969,
+        250.48818897637793
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "15",
+      "rect_pt": [
+        432.992125984252,
+        330.0251968503937,
+        549.2125984251969,
+        351.2850393700787
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "16",
+      "rect_pt": [
+        432.992125984252,
+        382.7716535433071,
+        549.2125984251969,
+        404.0314960629921
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "17",
+      "rect_pt": [
+        432.992125984252,
+        483.5685039370079,
+        549.2125984251969,
+        504.82834645669294
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "18",
+      "rect_pt": [
+        432.992125984252,
+        536.3149606299213,
+        549.2125984251969,
+        557.5748031496064
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "19",
+      "rect_pt": [
+        636.0236220472442,
+        176.48188976377952,
+        752.2440944881891,
+        197.74173228346456
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "20",
+      "rect_pt": [
+        636.0236220472442,
+        229.2283464566929,
+        752.2440944881891,
+        250.48818897637793
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "21",
+      "rect_pt": [
+        636.0236220472442,
+        330.0251968503937,
+        752.2440944881891,
+        351.2850393700787
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "22",
+      "rect_pt": [
+        636.0236220472442,
+        382.7716535433071,
+        752.2440944881891,
+        404.0314960629921
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "23",
+      "rect_pt": [
+        636.0236220472442,
+        483.5685039370079,
+        752.2440944881891,
+        504.82834645669294
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    },
+    {
+      "questionId": "24",
+      "rect_pt": [
+        636.0236220472442,
+        536.3149606299213,
+        752.2440944881891,
+        557.5748031496064
+      ],
+      "width_mm": 41.0,
+      "height_mm": 7.5
+    }
+  ],
+  "text_placements": [
+    {
+      "questionId": "1",
+      "prefix_lines": [
+        "1. 想真正認識臺灣特色，",
+        "不只看表面，還要追問形成的"
+      ],
+      "suffix": "。",
+      "scene": [
+        1,
+        1
+      ]
+    },
+    {
+      "questionId": "2",
+      "prefix_lines": [
+        "2. 由「臺灣特色」",
+        "聚焦「陶罐差異」，是在縮小探究"
+      ],
+      "suffix": "。",
+      "scene": [
+        1,
+        1
+      ]
+    },
+    {
+      "questionId": "3",
+      "prefix_lines": [
+        "3. 同是容器卻有不同外觀，",
+        "可思考當時人們的"
+      ],
+      "suffix": "觀念。",
+      "scene": [
+        1,
+        2
+      ]
+    },
+    {
+      "questionId": "4",
+      "prefix_lines": [
+        "4. 從製作方式追問陶罐為何不同，",
+        "是把外觀與"
+      ],
+      "suffix": "相連。",
+      "scene": [
+        1,
+        2
+      ]
+    },
+    {
+      "questionId": "5",
+      "prefix_lines": [
+        "5. 把大議題拆成幾個具體疑問，",
+        "再挑一個作為研究"
+      ],
+      "suffix": "。",
+      "scene": [
+        1,
+        3
+      ]
+    },
+    {
+      "questionId": "6",
+      "prefix_lines": [
+        "6. 只見外觀有別就認定唯一解釋，",
+        "屬於證據不足的"
+      ],
+      "suffix": "。",
+      "scene": [
+        1,
+        3
+      ]
+    },
+    {
+      "questionId": "7",
+      "prefix_lines": [
+        "7. 走訪、閱讀和問人，都能幫助我們"
+      ],
+      "suffix": "資訊。",
+      "scene": [
+        2,
+        1
+      ]
+    },
+    {
+      "questionId": "8",
+      "prefix_lines": [
+        "8. 比較不同時段的文化，",
+        "可調整網站的"
+      ],
+      "suffix": "軸。",
+      "scene": [
+        2,
+        1
+      ]
+    },
+    {
+      "questionId": "9",
+      "prefix_lines": [
+        "9. 想看出土物影像，應先點選對應的"
+      ],
+      "suffix": "。",
+      "scene": [
+        2,
+        2
+      ]
+    },
+    {
+      "questionId": "10",
+      "prefix_lines": [
+        "10. 前兩題的操作用途不同，",
+        "選工具應配合研究"
+      ],
+      "suffix": "。",
+      "scene": [
+        2,
+        2
+      ]
+    },
+    {
+      "questionId": "11",
+      "prefix_lines": [
+        "11. 線上圖書館可閱讀文獻，",
+        "考古網站另提供科普"
+      ],
+      "suffix": "協助理解。",
+      "scene": [
+        2,
+        3
+      ]
+    },
+    {
+      "questionId": "12",
+      "prefix_lines": [
+        "12. 同時使用網路與圖書館，",
+        "比只用單一管道更能相互"
+      ],
+      "suffix": "。",
+      "scene": [
+        2,
+        3
+      ]
+    },
+    {
+      "questionId": "13",
+      "prefix_lines": [
+        "13. 想看資訊彼此如何連結，可整理成"
+      ],
+      "suffix": "圖。",
+      "scene": [
+        3,
+        1
+      ]
+    },
+    {
+      "questionId": "14",
+      "prefix_lines": [
+        "14. 從一件出土物談古人生活，",
+        "還需找其他資料來"
+      ],
+      "suffix": "。",
+      "scene": [
+        3,
+        1
+      ]
+    },
+    {
+      "questionId": "15",
+      "prefix_lines": [
+        "15. 除了陶罐，",
+        "還有陶偶、珠飾與鈴鐺，顯示藝術品的"
+      ],
+      "suffix": "。",
+      "scene": [
+        3,
+        2
+      ]
+    },
+    {
+      "questionId": "16",
+      "prefix_lines": [
+        "16. 這些物品的出現，",
+        "可能與工藝發展及居民和外地的"
+      ],
+      "suffix": "往來有關。",
+      "scene": [
+        3,
+        2
+      ]
+    },
+    {
+      "questionId": "17",
+      "prefix_lines": [
+        "17. 「可能受周邊影響」",
+        "尚非已確定事實，應視為"
+      ],
+      "suffix": "。",
+      "scene": [
+        3,
+        3
+      ]
+    },
+    {
+      "questionId": "18",
+      "prefix_lines": [
+        "18. 夥伴溝通討論後形成",
+        "共同看法，可稱為"
+      ],
+      "suffix": "。",
+      "scene": [
+        3,
+        3
+      ]
+    },
+    {
+      "questionId": "19",
+      "prefix_lines": [
+        "19. 海報不只列發現，",
+        "也要讓人了解探究的"
+      ],
+      "suffix": "。",
+      "scene": [
+        4,
+        1
+      ]
+    },
+    {
+      "questionId": "20",
+      "prefix_lines": [
+        "20. 說明怎樣完成研究，",
+        "比只展示最後作品更便於彼此"
+      ],
+      "suffix": "。",
+      "scene": [
+        4,
+        1
+      ]
+    },
+    {
+      "questionId": "21",
+      "prefix_lines": [
+        "21. 向師生與社區居民說明，",
+        "能獲得不同的"
+      ],
+      "suffix": "。",
+      "scene": [
+        4,
+        2
+      ]
+    },
+    {
+      "questionId": "22",
+      "prefix_lines": [
+        "22. 向他人呈現臺灣議題，",
+        "還能引起對方的"
+      ],
+      "suffix": "。",
+      "scene": [
+        4,
+        2
+      ]
+    },
+    {
+      "questionId": "23",
+      "prefix_lines": [
+        "23. 回顧時保留做得好的部分，",
+        "也要改進"
+      ],
+      "suffix": "。",
+      "scene": [
+        4,
+        3
+      ]
+    },
+    {
+      "questionId": "24",
+      "prefix_lines": [
+        "24. 根據前題再調整下次做法，",
+        "才能持續"
+      ],
+      "suffix": "。",
+      "scene": [
+        4,
+        3
+      ]
+    }
+  ],
+  "layout_method": "未修改生成PNG，PDF以裁切視窗保留12組情境插畫（其中5組依獨立複核補強），原生文字與固定框精確排版；教師僅框內新增答案。",
+  "body_font_pt": 10.5
+}
