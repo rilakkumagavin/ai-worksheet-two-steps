@@ -23,5 +23,10 @@
   "hashes": {
     "發現臺灣之美-活潑24格-學生版.pdf": "b9490c4c60b4bb6a62dfd5d7cc6f9118847a164193a1e1ba3e7d826e2367043d",
     "發現臺灣之美-活潑24格-教師答案版.pdf": "027000e1839848e1e62d7e63998b2898b31ef6f2fb23812d036649d052d91e54"
+  },
+  "web_chatgpt_review": {
+    "status": "completed_no_substantive_errors_found",
+    "date": "2026-12-03",
+    "scope": "本輪活潑版學生PDF/PNG、教師PDF、答案JSON及教材92–97頁；不取代教師審核與試印"
   }
 }
