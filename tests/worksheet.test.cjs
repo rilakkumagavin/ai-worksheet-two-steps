@@ -113,6 +113,10 @@ test('every student route requires illustrated scenes and detailed upper-grade c
     assert.match(prompt, /45%～60%/);
     assert.match(prompt, /版型未通過/);
     assert.match(prompt, /條件限制/);
+    assert.match(prompt, /交叉洩答/);
+    assert.match(prompt, /書本封面/);
+    assert.match(prompt, /兩個不同的教材線索/);
+    assert.match(prompt, /inferenceEvidence/);
     assert.doesNotMatch(prompt, /sections 恰有三區|整份約16–24格|三部分整合在同一張/);
   }
 });

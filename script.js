@@ -177,7 +177,7 @@ const notebookOriginals = [
 function reviewRule(){return state.reviewMode==='ai'?'教師已透過本次選項指定略過中間確認：請AI自行檢核並持續推進，不逐關等待。工作稿標「AI工作定稿，待教師審核」，成品列已機器核查／尚待人工核查／未通過，不冒稱教師已確認。此選項不授權自動操作外部服務；來源不足、登入／權限或工具受阻時仍停在受影響步驟。':'教師逐關確認：教材與範圍、目標與各部分脈絡、格數及難度、題幹與風格、成品最終核對。在教師需要的節點等待，未確認如實標記。';}
 function scopeRule(){return `對象：${gradeInfo[state.grade].name}；科目：${state.subject||'待指定'}；版本：${state.version||'版本待查'}。單一活動／課次：${state.lesson||'尚未指定，先列清單等待教師選定'}。來源頁碼：${state.pages||'待查'}。自然科按單元→活動，社會科按單元→課，其他科由教師指定最小粒度；各部分是同一活動／課內重組，不合併不同活動／課，除非教師明示總複習。只讀指定來源，保留原始教材；印刷頁與PDF頁序分開記錄，來源矛盾須列差異與採納依據。`;}
 function notebookPrompt(){return `【老師跟做｜三段指令請分別貼上，不一次送出】\n${scopeRule()}\n先在NotebookLM限定本次來源／頁碼。每段保存未改動的原始回答、來源名稱與原有引用；回原頁核對，無法確認列待查，不虛構頁碼。\n\n`+notebookOriginals.map((v,i)=>`第${i+1}段：${['來源確認','教材分析','各部分重組'][i]}\n${v}`).join('\n\n')+`\n\n三段完成後，核對目標、各部分關係、學生短句、題幹與答案，再進入第二步。${reviewRule()}未實際執行寫「待執行」，未確認不得寫已確認。`;}
-function bankRule(){return '學生版不得洩漏答案；不提供答案詞語庫，不在標題、圖說、注音或對應插圖旁透露待填答案。';}
+function bankRule(){return '學生版不得洩漏答案；不提供答案詞語庫。出圖前以完整答案及可接受說法逐一掃描全張所有標題、題幹、圖說、螢幕、書本封面、清單、對話泡泡及注音，避免其他題或插畫文字交叉洩答。例如空格要填「雜誌」，書本下不可印「雜誌」；空格要填「小問題」，圖中清單不可印「小問題①②③」。插畫內以無字線條、空白節點或不含答案的中性符號呈現。若必要課文用語無法避開，改寫該題或更換評量概念，不硬留明顯抄答案題。看圖推理可保留，不將圖像線索一律刪除。';}
 function usesPhonetic(){return state.phonetic==='on'||(state.phonetic==='grade'&&state.grade==='low');}
 function phoneticRule(){return usesPhonetic()?'注音標示：指定注音芫荽（Bpmf Iansui），每個中文字右側加清楚的臺灣國語直式注音與聲調；注音不可重疊，不佔用手寫空格，必要時調整單頁行距與配置，不自行拆頁。多音字依詞義核對，未填的答案也不得用注音洩漏。圖片生成無法證明精確套用字型檔，不得宣稱已精確套用；若無法保證，請如實說明，並另附文字底稿供實際字型排版。':'本次不加注音，使用清楚繁體中文字，保留足夠手寫空間。';}
 function materialForImage(){return state.material.trim();}
@@ -196,7 +196,11 @@ ${writingSpaceRule()}
 }
 
 function planningDataRule() {
-  return '先另外交結構化 JSON，再出圖。工作表欄位：worksheetId、grade、subject、publisher、lessonTitle、sourcePages、learningGoal、coreQuestion、sections。sections 預設四區，明確指定的三區底稿可保留三區；每部分各計時必須四區，各有 title、plannedBlanks、questions。每題一格，記 questionId、questionText、answer、acceptableAnswers（及評分標準）、sourceEvidence（未知標待查）、relationType（比較／分類／因果／先後／條件／應用／雙向影響／資訊定位）、illustrationPurpose、illustrationConstraints、answerLeakRisk、qaStatus。題目資料與學生版出圖指令分開，答案和內部代碼只在教師資料出現。逐格檢查題數、重複、來源、洩答，題意或來源不足的題目先待查，勿當作定稿。';
+  return '先另外交結構化 JSON，再出圖。工作表欄位：worksheetId、grade、subject、publisher、lessonTitle、sourcePages、learningGoal、coreQuestion、sections。sections 預設四區，明確指定的三區底稿可保留三區；每部分各計時必須四區，各有 title、plannedBlanks、questions。每題一格，記 questionId、questionText、answer、acceptableAnswers（及評分標準）、sourceEvidence（未知標待查）、relationType（比較／分類／因果／先後／條件／應用／雙向影響／資訊定位）、inferenceEvidence（跨線索題逐一列來源線索）、reasoningSteps（推理過程）、illustrationPurpose、illustrationConstraints、answerLeakRisk、qaStatus。題目資料與學生版出圖指令分開，答案和內部代碼只在教師資料出現。逐格檢查題數、重複、來源、洩答，題意或來源不足的題目先待查，勿當作定稿。';
+}
+
+function reasoningDepthRule() {
+  return '高年級的關聯題不能只在JSON貼上「因果／推論」標籤：逐題寫出學生必須結合的線索、推理步驟與可接受答案。至少四分之一題要指出兩個不同的教材線索及其關係；若只要從相鄰一句抄名詞，不計入跨線索題。推論與課文明示分開記錄，合理同義表述可接受；「可能」不改成必然，不能把陶罐外觀差異直接當成已證實的唯一歷史原因。主幹概念、工具用途、教材例子、比較與探究歷程均須覆蓋；加題不能只挖書名或術語。';
 }
 
 function acceptanceRule() {
@@ -214,6 +218,7 @@ ${gradeBranchRule()}
 版面：A4${state.layout}，黑白線稿、繁體中文、符合年級的短句和足夠書寫空間，只產生一張圖片、一頁，各部分整合在同一張，不拆頁。各個教學部分須呈現教材支持的遞進、因果、比較或整體關係，插圖協助概念辨識與關聯，不製造教材外事實或精確地圖。參考圖只參考視覺，不能沿用未核對題目。高年級仍為各部分圖像填空，以比較與推論調整難度，不自動改成自主心智圖挑戰版。
 ${visualWorksheetRule()}
 ${planningDataRule()}
+${reasoningDepthRule()}
 ${phoneticRule()}
 ${bankRule()}
 題號：${state.numbering}；禁止B01、Q1等內部碼。學生圖不得印答案表或製作規則，標「待教師審核」。
@@ -255,6 +260,8 @@ ${direct ? '只用本課課文，略過單元導入、充電站與習作，不�
 ${direct ? "自行核對定稿後直接" : "依確認方式定稿後，"}使用圖片功能產生學生學習單：A4${state.layout}，繁體中文、黑白圖文、清楚短句及足夠書寫空間。圖像協助比較、因果、分類與順序。參考圖僅參考視覺，不照抄未核對內容。題號：${state.numbering}，不得印B01/Q1等內部碼；學生版不得透過標題、圖說或注音洩漏答案。
 ${visualWorksheetRule()}
 ${planningDataRule()}
+${reasoningDepthRule()}
+${bankRule()}
 每個指定填空框算一格，姓名日期及非填空理由題不計；格數依本次彈性／指定方式安排；若使用者指定確切格數，不因排版過密自行減題，只產生一張圖片、一頁，各部分整合在同一張，不拆頁。若圖像工具不可用，提供完整出圖提示包並標未出圖，不把文字稿當成品。
 取得實際學生圖後，逐格核對題幹、位置、總格數及分配、錯字、圖文關係、洩答及裁切。
 ${sectionQaRule()}
@@ -316,7 +323,7 @@ $('load-example').addEventListener('click', () => loadWorksheetExample({
 $('load-chinese-example').addEventListener('click', () => loadWorksheetExample(
   chineseExample, `已載入國語${chineseExample.blankAmount}格進階底稿，原PDF來源待查。`
 ));
-$('copy-fix').addEventListener('click',()=>{if(!state.issues.trim()){toast('先寫下要修正的地方。');$('issues').focus();return;}copyText(`請編輯剛才的學習單圖片，只修正以下問題，其餘題面、空格與版面保持一致。不要新增教材外知識，不確定的內容先問老師。\n${state.issues.trim()}\n對象：${gradeInfo[state.grade].name}。修正後提供圖片與修改清單，仍須老師對照教材核對。`,$('issues'));});
+$('copy-fix').addEventListener('click',()=>{if(!state.issues.trim()){toast('先寫下要修正的地方。');$('issues').focus();return;}copyText(`請編輯剛才的學習單圖片，只修正以下問題，其餘題面、空格與版面保持一致。不要新增教材外知識，不確定的內容先問老師。\n${state.issues.trim()}\n${visualWorksheetRule()}\n${bankRule()}\n對象：${gradeInfo[state.grade].name}。修正後提供圖片與修改清單，仍須老師對照教材核對。`,$('issues'));});
 $('download').addEventListener('click',()=>{const checks=[...document.querySelectorAll('[data-check]')].map(el=>`- [${el.checked?'x':' '}] ${el.parentElement.textContent.trim()}`).join('\n');const text=`# ${state.lesson.trim()||'我的圖像學習單'}｜兩步驟製作包\n\n年級：${gradeInfo[state.grade].name}\n填空量：${blankRule()}\n注音：${usesPhonetic()?'加注音':'不加注音'}\n範圍：${state.pages||'未填'}\n\n## 1. NotebookLM提示詞\n\n${notebookPrompt()}\n\n## 教師提供底稿（確認狀態須另記）\n\n${state.material||'尚未貼入'}\n\n## 2. ChatGPT學生圖片提示詞\n\n${imagePrompt() || validateWorksheet(state).join(' ') || '請先貼入教材拆解'}\n\n## 結構化題目資料\n\n${state.plan || '未提供'}\n\n## 同版教師圖片提示詞\n\n${teacherPrompt()||'先貼入教材拆解'}\n\n## 教師確認方式\n\n${reviewRule()}\n\n## 人工檢查紀錄\n\n${checks}\n\n## 待修正\n\n${state.issues||'未填'}\n\n勾選僅是人工紀錄，不代表系統驗證或教師已定稿。`;const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='兩步驟學習單製作包.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('製作包已匯出。');});
 $('clear').addEventListener('click',()=>{if(!window.confirm('清除目前瀏覽器內這個工具的教材與檢查紀錄？建議先匯出製作包。'))return;try{localStorage.removeItem(STORAGE_KEY);}catch{}location.reload();});
 render();switchStep(state.step);if(!storageAvailable)$('save-status').textContent='儲存不可用，請匯出製作包';
