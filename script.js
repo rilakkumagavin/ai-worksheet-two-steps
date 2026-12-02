@@ -356,7 +356,7 @@ $('clear').addEventListener('click',()=>{if(!window.confirm('清除目前瀏覽�
 render();switchStep(state.step);if(!storageAvailable)$('save-status').textContent='儲存不可用，請匯出製作包';
 
 
-const projectExamples = {"taiwan24-lively": {"title": "五上社會｜發現臺灣之美・活潑24格", "description": "三個大場景、24格（8＋8＋8），短句與空格融入情境。保留工具比較、條件與有據推論；完整解析另列教師資料。課本92–97頁。待教師審核及試印。", "qaHref": "./範例/高年級24格-活潑版-20261203.html"}, "science": {"title": "四上自然｜地表環境會變動嗎？・進階版", "description": "單張12格（4＋4＋4）。比較實驗條件、區分觀察與原因，再用證據推論環境影響。來源：活動2，課本18–22頁。待教師審核。"}, "chinese": {"title": "四上國語｜奶奶的排骨粥・進階版", "description": "單張12格（4＋4＋4）。連讀不同時期，找出對比、動作線索與祖孫情感。來源：第2課正文15–17頁；合理推論可有不同說法。待教師審核。"}, "hometown": {"title": "四上社會｜家鄉在哪裡・新設計", "description": "教學影片中的單張16格設計：找到家鄉、讀懂地圖、用電子地圖探索。第3題用語及示意地圖輪廓仍待教師核對。"}};
+const projectExamples = {"taiwan30-lively": {"title": "五上社會｜發現臺灣之美・活潑30格", "description": "三個大場景、30格（10＋10＋10）。以教材比較、條件及有據推論增加深度；整合線索題9題。課本92–97頁，學生及同圖教師PDF各一頁A4。待教師審核及試印。", "qaHref": "./範例/高年級30格-活潑版-20261203.html"}, "taiwan24-lively": {"title": "五上社會｜發現臺灣之美・活潑24格", "description": "三個大場景、24格（8＋8＋8），短句與空格融入情境。保留工具比較、條件與有據推論；完整解析另列教師資料。課本92–97頁。待教師審核及試印。", "qaHref": "./範例/高年級24格-活潑版-20261203.html"}, "science": {"title": "四上自然｜地表環境會變動嗎？・進階版", "description": "單張12格（4＋4＋4）。比較實驗條件、區分觀察與原因，再用證據推論環境影響。來源：活動2，課本18–22頁。待教師審核。"}, "chinese": {"title": "四上國語｜奶奶的排骨粥・進階版", "description": "單張12格（4＋4＋4）。連讀不同時期，找出對比、動作線索與祖孫情感。來源：第2課正文15–17頁；合理推論可有不同說法。待教師審核。"}, "hometown": {"title": "四上社會｜家鄉在哪裡・新設計", "description": "教學影片中的單張16格設計：找到家鄉、讀懂地圖、用電子地圖探索。第3題用語及示意地圖輪廓仍待教師核對。"}};
 let comparisonVersion='student';
 function renderComparison() {
   const key = Object.hasOwn(projectExamples, $('example-subject').value) ? $('example-subject').value : 'science';
