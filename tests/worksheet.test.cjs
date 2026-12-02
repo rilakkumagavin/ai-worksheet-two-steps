@@ -108,7 +108,7 @@ test('every student route requires illustrated scenes and detailed upper-grade c
   const app = setup({grade:'high', material:'教材分析', lesson:'測試課', pages:'課本1–4頁', quickBlankAmount:'28', directGrade:'5', directSubject:'社會'});
   for (const id of ['image-prompt','chatgpt-pdf-prompt','direct-prompt']) {
     const prompt = app.ids.get(id).value;
-    assert.match(prompt, /24格.*28–32格/s);
+    assert.match(prompt, /預設整份30格.*10＋10＋10/s);
     assert.match(prompt, /不固定每區插圖組數/);
     assert.match(prompt, /不強套四等欄/);
     assert.match(prompt, /版型未通過/);
