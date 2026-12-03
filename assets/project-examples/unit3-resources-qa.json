@@ -1,0 +1,34 @@
+{
+  "status": "digital_checks_passed_pending_teacher_review",
+  "questions": 30,
+  "distribution": [
+    8,
+    7,
+    8,
+    7
+  ],
+  "paper_mm": [
+    297,
+    210
+  ],
+  "pages": 1,
+  "answer_format": "文字對照",
+  "min_field_width_mm": 13.146881287726359,
+  "max_field_width_mm": 22.509054325955734,
+  "min_field_height_mm": 4.180094786729858,
+  "max_field_height_mm": 4.777251184834123,
+  "source_pages": "印刷50–60、62–65及67頁；排除導入、補充及空白作答欄",
+  "teacher_review": "not_reviewed",
+  "physical_print_trial": "not_performed",
+  "student_trial": "not_performed",
+  "hashes": {
+    "臺灣的物產資源-場景填空-學生版.pdf": "34ccee854e9cd10cbc60e6b2ba5406ec071bddeb4697aabb0a9bf83f76f7ea8c"
+  },
+  "web_test": "首輪網頁生圖未成功；重試圖像漏題與改寫未通過；另以內建圖像工具按修訂題稿補製並檢查",
+  "independent_review": {
+    "date": "2026-12-03",
+    "status": "digital_example_passed",
+    "checks": "本輪學生PDF/PNG、JSON及文字答案30句一致、30框完整、無明顯洩答、無題號、來源及圖文核對；第15同義答案已依建議改為提升/改善",
+    "limitations": "比較歸納不全是高難度推論；未教師審核、試印或學生試作"
+  }
+}

@@ -1,0 +1,1125 @@
+{
+  "worksheetId": "NANI-5A-U3-30",
+  "grade": "五年級上",
+  "subject": "社會",
+  "publisher": "南一（依使用者指定）",
+  "lessonTitle": "第三單元 臺灣的物產資源",
+  "sourcePages": "PDF 3–13、15–20；印刷50–60、62–67；排除48–49導入及61課內補充",
+  "learningGoal": "尋找關聯性",
+  "coreQuestion": "如何讓物產與地方生活長久發展？",
+  "status": "digital_checks_passed_pending_teacher_review",
+  "sections": [
+    {
+      "title": "田地與作物",
+      "plannedBlanks": 8,
+      "questions": [
+        {
+          "questionId": 1,
+          "questionText": "甘蔗製成糖外銷，帶動產地【　】。",
+          "answer": "繁榮",
+          "acceptableAnswers": [
+            "興盛"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷50頁：蔗糖為出口商品；帶動產地繁榮",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "外銷帶來地方經濟效益",
+          "illustrationPurpose": "蔗園、載蔗車、糖廠",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 2,
+          "questionText": "稻米喜溫暖、茶樹喜涼爽多水氣，選作物要配合生長【　】。",
+          "answer": "條件",
+          "acceptableAnswers": [
+            "需求"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "51頁：溫暖平原適合稻米；51頁：涼爽水氣多的丘陵適合茶樹",
+          "relationType": "比較",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "51頁：溫暖平原適合稻米",
+            "51頁：涼爽水氣多的丘陵適合茶樹"
+          ],
+          "reasoningSteps": "比較兩種作物與環境的配對，歸納選種需配合生長條件。",
+          "illustrationPurpose": "稻田和丘陵茶園",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 3,
+          "questionText": "引進作物又改良技術，蔬果花卉也受到國外市場【　】。",
+          "answer": "歡迎",
+          "acceptableAnswers": [
+            "喜愛"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷51頁：引入更多作物與改良技術；蔬果花卉品質優良且受到國外市場歡迎。",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [
+            "51頁：引入更多作物與改良技術",
+            "51頁：優良蔬果花卉受國外市場歡迎"
+          ],
+          "reasoningSteps": "作物多元及技術改善有助產品獲得國外市場肯定。",
+          "illustrationPurpose": "農民選育、蔬果花卉",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 4,
+          "questionText": "不當施藥會汙染水土，也危害人體【　】。",
+          "answer": "健康",
+          "acceptableAnswers": [],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷52頁：不當噴灑農藥造成環境汙染並影響人體",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "連結環境與人體風險",
+          "illustrationPurpose": "噴藥與水道、人",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 5,
+          "questionText": "陡坡砍樹種低矮作物，裸露地面易流失【　】。",
+          "answer": "土壤",
+          "acceptableAnswers": [
+            "泥土"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷52頁：砍伐樹木；裸露造成土壤流失",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "植被移除造成流失",
+          "illustrationPurpose": "裸坡雨水沖刷",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 6,
+          "questionText": "坡地搭配樹木與作物，可減少雨水【　】。",
+          "answer": "沖刷",
+          "acceptableAnswers": [
+            "沖蝕"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷52頁：混農林業減少坡地被雨水沖刷",
+          "relationType": "條件",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "比較裸坡與混農林",
+          "illustrationPurpose": "樹木與作物並存的坡地",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 7,
+          "questionText": "魚吃茭白筍田的螺，可減少使用【　】。",
+          "answer": "農藥",
+          "acceptableAnswers": [],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷53頁：魚吃福壽螺；茭白筍不用噴農藥",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "利用生物關係減少用藥",
+          "illustrationPurpose": "魚、螺與筍田",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 8,
+          "questionText": "檳榔樹替可可遮陽，也能充當【　】。",
+          "answer": "支架",
+          "acceptableAnswers": [
+            "支撐物"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷53頁：可可成熟後不宜晒太多太陽；檳榔樹可當支架",
+          "relationType": "應用",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "一種植株具有兩種功能",
+          "illustrationPurpose": "高檳榔樹與低可可樹",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        }
+      ]
+    },
+    {
+      "title": "牧場與海洋",
+      "plannedBlanks": 7,
+      "questions": [
+        {
+          "questionId": 9,
+          "questionText": "家戶少量飼養與大型牧場相比，改變了生產【　】。",
+          "answer": "規模",
+          "acceptableAnswers": [],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "54頁：早期家戶少量飼養；54頁：現今專業集中式農牧場",
+          "relationType": "比較",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "54頁：早期家戶少量飼養",
+            "54頁：現今專業集中式農牧場"
+          ],
+          "reasoningSteps": "比較分散少量與集中大型的生產安排，歸納規模改變。",
+          "illustrationPurpose": "家戶小雞舍與大型牧場",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 10,
+          "questionText": "乳牛配戴智慧裝置，農民能透過手機進行【　】。",
+          "answer": "監控",
+          "acceptableAnswers": [
+            "監測"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷54頁：智慧監控裝置可掌握乳牛健康情形",
+          "relationType": "應用",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "辨識裝置用途",
+          "illustrationPurpose": "牛身裝置與手機",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 11,
+          "questionText": "比起格子籠，大室內雞舍讓雞有較多活動【　】。",
+          "answer": "空間",
+          "acceptableAnswers": [
+            "範圍"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷55頁：格子籠空間小；室內大空間飼養",
+          "relationType": "比較",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [
+            "格子籠空間小",
+            "室內大空間飼養"
+          ],
+          "reasoningSteps": "比較可活動區域",
+          "illustrationPurpose": "籠雞與室內散養雞",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 12,
+          "questionText": "豬隻接種疫苗並防止病源入侵，有助於防治【　】。",
+          "answer": "疫病",
+          "acceptableAnswers": [
+            "傳染病",
+            "口蹄疫"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷55頁：口蹄疫造成外銷中斷；疫苗及防疫措施",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "防治降低疾病風險",
+          "illustrationPurpose": "獸醫與豬舍",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 13,
+          "questionText": "春夏飛魚北上、冬季烏魚南下，洄游與【　】有關。",
+          "answer": "海流",
+          "acceptableAnswers": [
+            "洋流"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷56頁：春夏飛魚隨海流北上；冬季烏魚順海流南下",
+          "relationType": "比較",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [
+            "春夏飛魚隨海流北上",
+            "冬季烏魚順海流南下"
+          ],
+          "reasoningSteps": "比較季節及方向",
+          "illustrationPurpose": "兩組魚與相反箭頭，不畫地圖",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 14,
+          "questionText": "野生魚受過度捕撈而減少，池塭養魚可【　】海鮮供應。",
+          "answer": "補充",
+          "acceptableAnswers": [
+            "補足"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "57頁：過度捕撈導致魚類資源枯竭；57頁：養殖成為海鮮供應重要來源",
+          "relationType": "因果",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "57頁：過度捕撈導致魚類資源枯竭",
+            "57頁：養殖成為海鮮供應重要來源"
+          ],
+          "reasoningSteps": "連結野生魚類資源減少與養殖供應，推論養殖可補充來源，而非治癒所有海洋問題。",
+          "illustrationPurpose": "漁網中少量魚",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 15,
+          "questionText": "養殖烏魚定量餵食並檢測水質，有助產品品質【　】。",
+          "answer": "穩定",
+          "acceptableAnswers": [
+            "提升",
+            "改善"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷57頁：定時定量餵食；定期水質檢測；品質穩定",
+          "relationType": "條件",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "管理有助品質穩定",
+          "illustrationPurpose": "魚塭餵食與水質檢測",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        }
+      ]
+    },
+    {
+      "title": "山林與地下",
+      "plannedBlanks": 8,
+      "questions": [
+        {
+          "questionId": 16,
+          "questionText": "竹藤木易取得又易加工，早期常製成生活【　】。",
+          "answer": "用品",
+          "acceptableAnswers": [
+            "器具"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷58頁：竹藤木易取得、耐用、容易加工；製作生活用品",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "材料特性與用途相連",
+          "illustrationPurpose": "竹櫥、藤椅、木屋",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 17,
+          "questionText": "木材由本地供應轉為多來自國外，改變的是材料【　】。",
+          "answer": "來源",
+          "acceptableAnswers": [
+            "出處"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "59頁：過往木材多取自臺灣山林；59頁：現今原木家具大多由國外進口",
+          "relationType": "比較",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "59頁：過往木材多取自臺灣山林",
+            "59頁：現今原木家具大多由國外進口"
+          ],
+          "reasoningSteps": "比較前後兩種地區供應，歸納改變的面向是材料來源。",
+          "illustrationPurpose": "木工與載木貨船",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 18,
+          "questionText": "過去大型林場創造工作，也破壞高山的自然【　】。",
+          "answer": "環境",
+          "acceptableAnswers": [
+            "生態"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷60頁：大型林場創造工作；砍伐破壞高山森林",
+          "relationType": "影響",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [
+            "大型林場創造工作",
+            "砍伐破壞高山森林"
+          ],
+          "reasoningSteps": "辨識經濟與環境兩面",
+          "illustrationPurpose": "伐木工與樹樁",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 19,
+          "questionText": "天然林禁伐、人工林可有規畫採用，規則須看林木【　】。",
+          "answer": "類型",
+          "acceptableAnswers": [
+            "種類"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "60頁：天然林禁伐與復育；60頁：人工林可適當且有規畫砍伐",
+          "relationType": "條件",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "60頁：天然林禁伐與復育",
+            "60頁：人工林可適當且有規畫砍伐"
+          ],
+          "reasoningSteps": "對照不同林木適用不同管理安排，不推論所有本土木材均不得使用。",
+          "illustrationPurpose": "天然林與整齊栽植林",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 20,
+          "questionText": "煤、石油、天然氣和金，都屬於地下【　】。",
+          "answer": "礦物",
+          "acceptableAnswers": [
+            "礦產"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷62頁：教材列出四種地下礦物",
+          "relationType": "分類",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "依資源類別歸納",
+          "illustrationPurpose": "煤塊、油桶、氣體符號、金塊",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 21,
+          "questionText": "礦業有經濟效益也有安全代價，應從不同【　】評估。",
+          "answer": "面向",
+          "acceptableAnswers": [
+            "角度"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "62頁：採煤採金帶動地方發展；63頁：挖礦危險且影響工作者健康",
+          "relationType": "影響",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "62頁：採煤採金帶動地方發展",
+            "63頁：挖礦危險且影響工作者健康"
+          ],
+          "reasoningSteps": "合併經濟好處與安全代價，判斷不能以單一面向評估產業。",
+          "illustrationPurpose": "礦坑與礦工",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 22,
+          "questionText": "礦災、山地破壞和產量減少，使多數礦區停止【　】。",
+          "answer": "開採",
+          "acceptableAnswers": [
+            "採礦"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷63頁：礦災、環境破壞、礦產產量減少",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "多因素導致停採",
+          "illustrationPurpose": "關閉礦坑",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 23,
+          "questionText": "大理石與石灰石仍有經濟價值，可用於建築和【　】。",
+          "answer": "雕刻",
+          "acceptableAnswers": [
+            "雕塑"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷63頁：石礦持續開採；主要用於建築以及雕刻",
+          "relationType": "應用",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "辨識石材用途",
+          "illustrationPurpose": "石材建築與石雕",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        }
+      ]
+    },
+    {
+      "title": "鐵道與地方",
+      "plannedBlanks": 7,
+      "questions": [
+        {
+          "questionId": 24,
+          "questionText": "山地崎嶇且交通不便，早期入山開發較【　】。",
+          "answer": "困難",
+          "acceptableAnswers": [
+            "不易"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷64頁：山地崎嶇廣大；交通不發達難以開採",
+          "relationType": "條件",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "地形與交通限制開發",
+          "illustrationPurpose": "崎嶇山路與搬運者",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 25,
+          "questionText": "輕便鐵道成本較低，建設速度也較【　】。",
+          "answer": "快",
+          "acceptableAnswers": [],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷64頁：輕便鐵道成本較低、建設較快",
+          "relationType": "比較",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "歸納早期交通工具的特點",
+          "illustrationPurpose": "人力臺車軌道施工",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 26,
+          "questionText": "鐵道方便運材又帶動市集，交通對地方發展具有【　】。",
+          "answer": "影響",
+          "acceptableAnswers": [
+            "作用"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷60頁：伐木工作吸引人群形成市集聚落；64頁：鐵道運輸林木，開發擴大伴隨人口與商業活動增加。",
+          "relationType": "因果",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "60頁：伐木人群形成市集與聚落",
+            "64頁：鐵道運材，開發擴大後人口與商業活動增加"
+          ],
+          "reasoningSteps": "將運輸作用與資源開發帶動市集的線索連結，推論交通對地方發展有影響，不視為唯一因素。",
+          "illustrationPurpose": "木材火車與市集",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 27,
+          "questionText": "原有產業消失，山城居民可能向外【　】。",
+          "answer": "遷移",
+          "acceptableAnswers": [
+            "移居"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷65頁：禁止開採後失去產業；人口外流",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "產業改變影響居住",
+          "illustrationPurpose": "居民帶行李離開山城",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 28,
+          "questionText": "山城利用文史特色推出產品服務，能提高地方【　】。",
+          "answer": "收入",
+          "acceptableAnswers": [
+            "收益"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "印刷65頁：重視文史資源；特色產品和服務增加當地收入",
+          "relationType": "因果",
+          "is_integrated_inference": false,
+          "inferenceEvidence": [],
+          "reasoningSteps": "轉型帶來經濟效益",
+          "illustrationPurpose": "山城商店、遊客",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 29,
+          "questionText": "同一座貯木池昔日服務林業、如今供人遊憩，前後【　】不同。",
+          "answer": "用途",
+          "acceptableAnswers": [
+            "功能"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "65頁：昔日貯木池帶來林業經濟效益；65頁：如今成為觀光景點",
+          "relationType": "比較",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "65頁：昔日貯木池帶來林業經濟效益",
+            "65頁：如今成為觀光景點"
+          ],
+          "reasoningSteps": "比較同一地點先後不同的利用，歸納用途改變。",
+          "illustrationPurpose": "木池堆木與湖邊遊人",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        },
+        {
+          "questionId": 30,
+          "questionText": "一處重自然遊憩，一處留林業建築，兩座林場有不同的【　】方向。",
+          "answer": "轉型",
+          "acceptableAnswers": [
+            "轉變"
+          ],
+          "scoringCriteria": "語意符合教材且代回句子通順即可。",
+          "sourceEvidence": "67頁：太平山轉向自然保育及森林遊憩；67頁：林田山保留特色建築及林業設施",
+          "relationType": "比較",
+          "is_integrated_inference": true,
+          "inferenceEvidence": [
+            "67頁：太平山轉向自然保育及森林遊憩",
+            "67頁：林田山保留特色建築及林業設施"
+          ],
+          "reasoningSteps": "整合兩座林場保留的不同價值，歸納轉型方向不同，不以觀光為唯一出路。",
+          "illustrationPurpose": "森林步道與林業文化建築",
+          "illustrationConstraints": "黑白無字情境示意，不畫真實地圖，不印答案。",
+          "answerLeakRisk": "待實圖核對",
+          "qaStatus": "逐句實圖核對；待教師審核"
+        }
+      ]
+    }
+  ],
+  "test_note": "首輪回想性較高的整合標記已保守重檢；九題改為比較面向、條件或跨概念應用。",
+  "field_geometry": [
+    {
+      "questionId": "1",
+      "rect_px": [
+        279,
+        167,
+        361,
+        191
+      ],
+      "rect_pt": [
+        157.5367163611591,
+        94.22845840952345,
+        203.83783013038865,
+        107.77027279173042
+      ],
+      "width_mm": 16.334004024144868,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "2",
+      "rect_px": [
+        309,
+        265,
+        389,
+        288
+      ],
+      "rect_pt": [
+        174.4761482279504,
+        149.5242004702019,
+        219.64796653939388,
+        162.50177258648355
+      ],
+      "width_mm": 15.935613682092555,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "3",
+      "rect_px": [
+        249,
+        365,
+        332,
+        389
+      ],
+      "rect_pt": [
+        140.5972844943678,
+        205.9484270627309,
+        187.4630459924904,
+        219.49024144493788
+      ],
+      "width_mm": 16.533199195171026,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "4",
+      "rect_px": [
+        308,
+        438,
+        391,
+        461
+      ],
+      "rect_pt": [
+        173.91150049905735,
+        247.13811247527707,
+        220.77726199717995,
+        260.11568459155876
+      ],
+      "width_mm": 16.533199195171026,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "5",
+      "rect_px": [
+        347,
+        509,
+        413,
+        532
+      ],
+      "rect_pt": [
+        195.93276192588604,
+        287.19931335597266,
+        233.1995120328269,
+        300.17688547225436
+      ],
+      "width_mm": 13.146881287726359,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "6",
+      "rect_px": [
+        307,
+        585,
+        390,
+        609
+      ],
+      "rect_pt": [
+        173.3468527701643,
+        330.0817255662947,
+        220.21261426828693,
+        343.6235399485017
+      ],
+      "width_mm": 16.533199195171026,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "7",
+      "rect_px": [
+        318,
+        661,
+        400,
+        685
+      ],
+      "rect_pt": [
+        179.5579777879878,
+        372.9641377766168,
+        225.85909155721734,
+        386.50595215882373
+      ],
+      "width_mm": 16.334004024144868,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "8",
+      "rect_px": [
+        307,
+        742,
+        386,
+        765
+      ],
+      "rect_pt": [
+        173.3468527701643,
+        418.6677613165653,
+        217.95402335271476,
+        431.64533343284694
+      ],
+      "width_mm": 15.736418511066399,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "9",
+      "rect_px": [
+        540,
+        205,
+        623,
+        227
+      ],
+      "rect_pt": [
+        304.90977360224343,
+        115.66966451468448,
+        351.775535100366,
+        128.08299436504086
+      ],
+      "width_mm": 16.533199195171026,
+      "height_mm": 4.37914691943128
+    },
+    {
+      "questionId": "10",
+      "rect_px": [
+        509,
+        304,
+        622,
+        327
+      ],
+      "rect_pt": [
+        287.4056940065591,
+        171.5296488412882,
+        351.210887371473,
+        184.50722095756987
+      ],
+      "width_mm": 22.509054325955734,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "11",
+      "rect_px": [
+        616,
+        464,
+        697,
+        486
+      ],
+      "rect_pt": [
+        347.8230009981147,
+        261.80841138933465,
+        393.55946703845126,
+        274.221741239691
+      ],
+      "width_mm": 16.134808853118713,
+      "height_mm": 4.37914691943128
+    },
+    {
+      "questionId": "12",
+      "rect_px": [
+        541,
+        631,
+        627,
+        653
+      ],
+      "rect_pt": [
+        305.47442133113645,
+        356.0368697988581,
+        354.03412601593817,
+        368.4501996492145
+      ],
+      "width_mm": 17.130784708249497,
+      "height_mm": 4.37914691943128
+    },
+    {
+      "questionId": "13",
+      "rect_px": [
+        818,
+        254,
+        892,
+        277
+      ],
+      "rect_pt": [
+        461.88184223450946,
+        143.3175355450237,
+        503.6657741725947,
+        156.29510766130537
+      ],
+      "width_mm": 14.740442655935613,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "14",
+      "rect_px": [
+        804,
+        437,
+        895,
+        458
+      ],
+      "rect_pt": [
+        453.9767740300069,
+        246.57387020935178,
+        505.3597173592738,
+        258.42295779378287
+      ],
+      "width_mm": 18.12676056338028,
+      "height_mm": 4.180094786729858
+    },
+    {
+      "questionId": "15",
+      "rect_px": [
+        860,
+        640,
+        944,
+        663
+      ],
+      "rect_pt": [
+        485.5970468480173,
+        361.11505019218566,
+        533.027456075033,
+        374.09262230846736
+      ],
+      "width_mm": 16.732394366197184,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "16",
+      "rect_px": [
+        1247,
+        150,
+        1319,
+        172
+      ],
+      "rect_pt": [
+        704.1157179296251,
+        84.63633988879351,
+        744.7703544099243,
+        97.0496697391499
+      ],
+      "width_mm": 14.3420523138833,
+      "height_mm": 4.37914691943128
+    },
+    {
+      "questionId": "17",
+      "rect_px": [
+        1196,
+        241,
+        1281,
+        265
+      ],
+      "rect_pt": [
+        675.3186837560798,
+        135.9823860879949,
+        723.3137407119885,
+        149.5242004702019
+      ],
+      "width_mm": 16.93158953722334,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "18",
+      "rect_px": [
+        1304,
+        308,
+        1379,
+        331
+      ],
+      "rect_pt": [
+        736.3006384765285,
+        173.78661790498936,
+        778.6492181435068,
+        186.76419002127105
+      ],
+      "width_mm": 14.939637826961771,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "19",
+      "rect_px": [
+        1208,
+        398,
+        1293,
+        421
+      ],
+      "rect_pt": [
+        682.0944565027964,
+        224.56842183826546,
+        730.0895134587051,
+        237.54599395454716
+      ],
+      "width_mm": 16.93158953722334,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "20",
+      "rect_px": [
+        1254,
+        461,
+        1338,
+        484
+      ],
+      "rect_pt": [
+        708.0682520318763,
+        260.11568459155876,
+        755.4986612588921,
+        273.09325670784045
+      ],
+      "width_mm": 16.732394366197184,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "21",
+      "rect_px": [
+        1172,
+        552,
+        1265,
+        575
+      ],
+      "rect_pt": [
+        661.7671382626469,
+        311.46173079076016,
+        714.2793770496999,
+        324.43930290704185
+      ],
+      "width_mm": 18.525150905432596,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "22",
+      "rect_px": [
+        1260,
+        616,
+        1343,
+        640
+      ],
+      "rect_pt": [
+        711.4561384052347,
+        347.5732358099787,
+        758.3218999033572,
+        361.11505019218566
+      ],
+      "width_mm": 16.533199195171026,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "23",
+      "rect_px": [
+        1147,
+        710,
+        1232,
+        733
+      ],
+      "rect_pt": [
+        647.6509450403207,
+        400.612008806956,
+        695.6460019962294,
+        413.5895809232377
+      ],
+      "width_mm": 16.93158953722334,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "24",
+      "rect_px": [
+        194,
+        853,
+        263,
+        877
+      ],
+      "rect_pt": [
+        109.54165940525041,
+        481.2986528342725,
+        148.5023526988704,
+        494.84046721647945
+      ],
+      "width_mm": 13.74446680080483,
+      "height_mm": 4.777251184834123
+    },
+    {
+      "questionId": "25",
+      "rect_px": [
+        360,
+        868,
+        438,
+        891
+      ],
+      "rect_pt": [
+        203.2731824014956,
+        489.76228682315184,
+        247.315705255153,
+        502.73985893943353
+      ],
+      "width_mm": 15.537223340040242,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "26",
+      "rect_px": [
+        508,
+        881,
+        584,
+        904
+      ],
+      "rect_pt": [
+        286.841046277666,
+        497.0974362801806,
+        329.75427367353734,
+        510.0750083964623
+      ],
+      "width_mm": 15.138832997987928,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "27",
+      "rect_px": [
+        703,
+        865,
+        773,
+        887
+      ],
+      "rect_pt": [
+        396.9473534118095,
+        488.06956002537595,
+        436.47269443432253,
+        500.4828898757324
+      ],
+      "width_mm": 13.943661971830986,
+      "height_mm": 4.37914691943128
+    },
+    {
+      "questionId": "28",
+      "rect_px": [
+        821,
+        878,
+        899,
+        901
+      ],
+      "rect_pt": [
+        463.5757854211886,
+        495.40470948240477,
+        507.618308274846,
+        508.3822815986864
+      ],
+      "width_mm": 15.537223340040242,
+      "height_mm": 4.578199052132701
+    },
+    {
+      "questionId": "29",
+      "rect_px": [
+        1093,
+        828,
+        1164,
+        850
+      ],
+      "rect_pt": [
+        617.1599676800964,
+        467.19259618614024,
+        657.2499564315025,
+        479.6059260364966
+      ],
+      "width_mm": 14.142857142857142,
+      "height_mm": 4.37914691943128
+    },
+    {
+      "questionId": "30",
+      "rect_px": [
+        1331,
+        829,
+        1410,
+        853
+      ],
+      "rect_pt": [
+        751.5461271566408,
+        467.75683845206555,
+        796.1532977391912,
+        481.2986528342725
+      ],
+      "width_mm": 15.736418511066399,
+      "height_mm": 4.777251184834123
+    }
+  ],
+  "answer_format": "文字對照，不製作教師答案圖或教師PDF",
+  "layout_method": "完整場景原圖等比例嵌入單頁A4，未重排成制式題單"
+}
