@@ -26,5 +26,10 @@
   },
   "student_numbering": "none",
   "scene_integration": "對話泡泡、工具操作、比較與筆記混合",
-  "illustration_nodes": "小實物節點，不是空白作答框"
+  "illustration_nodes": "小實物節點，不是空白作答框",
+  "web_chatgpt_review": {
+    "status": "completed_no_substantive_errors_found",
+    "date": "2026-12-03",
+    "scope": "本輪無題號場景學生PDF/PNG、教師PDF及答案JSON；30框無重複，對位正確，可作數位範例，待教師審核與試印"
+  }
 }
