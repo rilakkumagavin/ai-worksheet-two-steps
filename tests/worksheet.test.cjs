@@ -44,7 +44,7 @@ test('Chinese sample uses ten actual question rows, clears previous QA and retai
   assert.equal(app.ids.get('difficulty').value, '進階');
   assert.equal(app.ids.get('phonetic').value, 'off');
   assert.equal(app.ids.get('qa-count').textContent, '已確認 0／8 項');
-  assert.equal(app.ids.get('plan').value, '');
+  assert.equal(app.run('state.plan'), '');
   assert.match(app.ids.get('image-prompt').value, /網站指定整份10格/);
   assert.doesNotMatch(app.ids.get('image-prompt').value, /網站指定整份16格/);
   assert.match(app.ids.get('image-prompt').value, /原PDF頁碼待查/);
@@ -57,9 +57,8 @@ test('hometown structured 16 blanks generate consistent prompts and keep QA unch
   const app = setup({subject:'社會', lesson:'家鄉在哪裡', pages:'印刷10–17／PDF3–10', material:'課本分析，整份共16格', blankMode:'exact', blankAmount:'16', plan});
   assert.equal(app.ids.get('copy-image').disabled, false);
   assert.match(app.ids.get('image-prompt').value, /網站指定整份16格/);
-  assert.match(app.ids.get('image-prompt').value, /結構化 JSON/);
-  assert.doesNotMatch(app.ids.get('chatgpt-pdf-prompt').value, /結構化 JSON|Python|PIL|Codex/);
-  assert.match(app.ids.get('teacher-prompt').value, /Python（PIL）/);
+  assert.doesNotMatch(app.ids.get('image-prompt').value, /JSON|Python|PIL|Codex|B01|QA/);
+  assert.doesNotMatch(app.ids.get('chatgpt-pdf-prompt').value, /JSON|Python|PIL|Codex|B01|QA/);
   assert.equal(app.ids.get('qa-count').textContent, '已確認 0／8 項');
   app.run("const testPlan = JSON.parse(state.plan); const q = testPlan.sections[0].questions; q[1] = {...q[0], sourceEvidence:'', answerLeakRisk:'已外露'}; state.plan = JSON.stringify(testPlan); render()");
   assert.match(app.ids.get('material-status').textContent, /重複.*缺來源.*外露/);
@@ -125,12 +124,15 @@ test('every student route requires small art, big blanks, 20-30 range, unnumbere
     assert.match(prompt, /未實際紙本試印前/);
     assert.doesNotMatch(prompt, /sections 恰有三區|整份約16–24格|三部分整合在同一張/);
   }
-  for (const id of ['chatgpt-pdf-prompt','direct-prompt','quick-edit-prompt','student-pdf-check-prompt']) {
+  for (const id of ['deconstruct-prompt','chatgpt-pdf-prompt','direct-prompt','quick-edit-prompt','student-pdf-check-prompt','notebook-prompt','image-prompt']) {
     const prompt = app.ids.get(id).value;
-    assert.doesNotMatch(prompt, /JSON|Python|PIL|SVG|Codex/i);
-    assert.match(prompt, /不製作教師答案圖|不要額外製作教師答案圖/);
+    assert.doesNotMatch(prompt, /JSON|Python|PIL|SVG|Codex|worksheetId|inferenceEvidence|B01|\bQA\b/i, id);
   }
-  assert.doesNotMatch(html, /Codex/);
+  for (const id of ['chatgpt-pdf-prompt','direct-prompt','quick-edit-prompt','student-pdf-check-prompt','image-prompt']) {
+    const prompt = app.ids.get(id).value;
+    assert.match(prompt, /不製作教師答案圖|不要額外製作教師答案圖/, id);
+  }
+  assert.doesNotMatch(html, /JSON|Python|PIL|Codex/i);
 });
 
 test('four-section plans and per-part totals agree without silently dropping questions', () => {
