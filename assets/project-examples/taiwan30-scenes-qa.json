@@ -1,0 +1,30 @@
+{
+  "status": "digital_checks_passed",
+  "questions": 30,
+  "distribution": [
+    10,
+    10,
+    10
+  ],
+  "paper_mm": [
+    297,
+    210
+  ],
+  "pages_each": 1,
+  "student_text_review": "依實圖逐句抄錄30題，前後接詞、限定語及主答案外露均已人工比對",
+  "teacher_pixel_changes_outside_fields": 0,
+  "min_field_width_mm": 12.549295774647888,
+  "max_field_width_mm": 19.52112676056338,
+  "min_field_height_mm": 4.180094786729858,
+  "max_field_height_mm": 5.1753554502369665,
+  "teacher_review": "not_reviewed",
+  "physical_print_trial": "not_performed",
+  "note": "不套用舊版41×7.5mm等長框驗收；欄位依答案長短自然穿插，書寫舒適度須實際試印。",
+  "hashes": {
+    "發現臺灣之美-場景填空-無題號-學生版.pdf": "9c4374f1ce26c191068fb1bf3d820d779e8f36f3c48b941f9e4b20016ad1c785",
+    "發現臺灣之美-場景填空-無題號-教師答案版.pdf": "ec72c29f1f17220e523452b989856c38c75b1c6ce05016330ce9805554934ea1"
+  },
+  "student_numbering": "none",
+  "scene_integration": "對話泡泡、工具操作、比較與筆記混合",
+  "illustration_nodes": "小實物節點，不是空白作答框"
+}

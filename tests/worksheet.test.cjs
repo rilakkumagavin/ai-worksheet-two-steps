@@ -174,3 +174,15 @@ test('clipboard fallback attempts the browser copy command before asking for man
   assert.equal(app.run('command'),'copy');
   assert.match(app.ids.get('toast').textContent,/已複製/);
 });
+
+ test('student prompts default to unnumbered scene-integrated blanks and migrate the old default', () => {
+ const app=setup({numbering:'一般題號',quickBlankAmount:'30'});
+ for(const id of ['chatgpt-pdf-prompt','direct-prompt']) {
+  if(id==='direct-prompt')app.run("state.directGrade='5';state.directSubject='社會';render()");
+  assert.match(app.ids.get(id).value,/不顯示任何題號/);
+  assert.match(app.ids.get(id).value,/不要只刪題號後仍排成整欄題目清單/);
+  assert.match(app.ids.get(id).value,/具體操作或情境描述/);
+ }
+ assert.equal(app.run("state.numbering"),'不顯示題號');
+ assert.equal(setup({numbering:'一般題號',visualDesignVersion:1}).run("state.numbering"),'一般題號');
+ });
