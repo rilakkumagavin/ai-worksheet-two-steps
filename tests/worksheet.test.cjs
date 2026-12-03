@@ -57,7 +57,8 @@ test('hometown structured 16 blanks generate consistent prompts and keep QA unch
   const app = setup({subject:'社會', lesson:'家鄉在哪裡', pages:'印刷10–17／PDF3–10', material:'課本分析，整份共16格', blankMode:'exact', blankAmount:'16', plan});
   assert.equal(app.ids.get('copy-image').disabled, false);
   assert.match(app.ids.get('image-prompt').value, /網站指定整份16格/);
-  assert.match(app.ids.get('chatgpt-pdf-prompt').value, /結構化 JSON/);
+  assert.match(app.ids.get('image-prompt').value, /結構化 JSON/);
+  assert.doesNotMatch(app.ids.get('chatgpt-pdf-prompt').value, /結構化 JSON|Python|PIL|Codex/);
   assert.match(app.ids.get('teacher-prompt').value, /Python（PIL）/);
   assert.equal(app.ids.get('qa-count').textContent, '已確認 0／8 項');
   app.run("const testPlan = JSON.parse(state.plan); const q = testPlan.sections[0].questions; q[1] = {...q[0], sourceEvidence:'', answerLeakRisk:'已外露'}; state.plan = JSON.stringify(testPlan); render()");
@@ -89,39 +90,47 @@ test('homepage quantity is optional and independent of the ten-blank sample', ()
   assert.equal(app.ids.get('copy-pdf-prompt').disabled, true);
   app.run("state.quickBlankAmount = ''; render()");
   assert.equal(app.ids.get('copy-pdf-prompt').disabled, false);
-  assert.match(app.ids.get('chatgpt-pdf-prompt').value, /彈性安排格數/);
+  assert.match(app.ids.get('chatgpt-pdf-prompt').value, /20～30 格/);
 });
 
-test('direct production includes selected values and skips the confirmation flow', () => {
-  const app = setup({quickBlankAmount:'20', directGrade:'4', directSubject:'社會', reviewMode:'teacher'});
-  const direct = app.ids.get('direct-prompt').value;
-  assert.match(direct, /國小4年級、社會/);
-  assert.match(direct, /整份20格/);
-  assert.match(direct, /略過所有中間確認/);
-  assert.doesNotMatch(direct, /請先詢問使用者|教師逐關確認|詢問是否納入/);
+test('direct production supports optional 20-30 blank judgment or exact count and skips confirmation', () => {
+  const app = setup({quickBlankAmount:'', directGrade:'5', directSubject:'社會', reviewMode:'teacher'});
+  const flexDirect = app.ids.get('direct-prompt').value;
+  assert.equal(app.ids.get('copy-direct-prompt').disabled, false);
+  assert.match(flexDirect, /國小5年級、社會/);
+  assert.match(flexDirect, /20～30 格/);
+  assert.match(flexDirect, /略過中間確認/);
+  assert.doesNotMatch(flexDirect, /請先詢問老師|教師逐關確認|詢問是否納入/);
   assert.match(app.ids.get('chatgpt-pdf-prompt').value, /教師逐關確認/);
+  app.run("state.quickBlankAmount = '24'; render()");
+  assert.match(app.ids.get('direct-prompt').value, /整份24格/);
   app.run("state.directSubject = ''; render()");
   assert.equal(app.ids.get('copy-direct-prompt').disabled, true);
 });
 
-test('every student route requires illustrated scenes and detailed upper-grade content', () => {
-  const app = setup({grade:'high', material:'教材分析', lesson:'測試課', pages:'課本1–4頁', quickBlankAmount:'28', directGrade:'5', directSubject:'社會'});
+test('every student route requires small art, big blanks, 20-30 range, unnumbered scenes and text answers', () => {
+  const app = setup({grade:'high', material:'教材分析', lesson:'測試課', pages:'課本1–4頁', quickBlankAmount:'', directGrade:'5', directSubject:'社會'});
   for (const id of ['image-prompt','chatgpt-pdf-prompt','direct-prompt']) {
     const prompt = app.ids.get(id).value;
-    assert.match(prompt, /預設整份30格.*10＋10＋10/s);
+    assert.match(prompt, /20～30 格/);
     assert.match(prompt, /不固定每區插圖組數/);
     assert.match(prompt, /不強套四等欄/);
-    assert.match(prompt, /版型未通過/);
-    assert.match(prompt, /條件限制/);
+    assert.match(prompt, /六成/);
+    assert.match(prompt, /25～30 mm/);
+    assert.match(prompt, /7～8 mm/);
+    assert.match(prompt, /空白概念圖節點/);
     assert.match(prompt, /交叉洩答/);
-    assert.match(prompt, /書本封面/);
-    assert.match(prompt, /兩個不同的教材線索/);
-    assert.match(prompt, /inferenceEvidence/);
-    assert.match(prompt, /依答案字數與年級調整/);
-    assert.match(prompt, /未實際試印不能宣稱書寫舒適度通過/);
-    assert.match(prompt, /出圖前鎖定逐字題面/);
+    assert.match(prompt, /頁腳/);
+    assert.match(prompt, /兩個以上不同教材線索/);
+    assert.match(prompt, /未實際紙本試印前/);
     assert.doesNotMatch(prompt, /sections 恰有三區|整份約16–24格|三部分整合在同一張/);
   }
+  for (const id of ['chatgpt-pdf-prompt','direct-prompt','quick-edit-prompt','student-pdf-check-prompt']) {
+    const prompt = app.ids.get(id).value;
+    assert.doesNotMatch(prompt, /JSON|Python|PIL|SVG|Codex/i);
+    assert.match(prompt, /不製作教師答案圖|不要額外製作教師答案圖/);
+  }
+  assert.doesNotMatch(html, /Codex/);
 });
 
 test('four-section plans and per-part totals agree without silently dropping questions', () => {
@@ -140,15 +149,27 @@ test('legacy three-part quantities retain the original total after four-part mig
   assert.equal(app.ids.get('qa-count').textContent, '已確認 0／8 項');
 });
 
-test('student PDF verification preserves real scene art and measures handwriting fields', () => {
+test('student PDF verification preserves real scene art, measures blanks in mm, and outputs text answers', () => {
   const app = setup();
   const prompt = app.ids.get('student-pdf-check-prompt').value;
-  assert.match(prompt, /不套統一大框/);
-  assert.match(prompt, /保留整張原圖與大場景構圖/);
-  assert.match(prompt, /完整題句/);
-  assert.match(prompt, /教師審核/);
-  assert.doesNotMatch(prompt, /比對24句/);
-  assert.match(app.ids.get('chatgpt-pdf-prompt').value, /不能誤寫為歷史上增加/);
+  assert.match(prompt, /單頁 A4/);
+  assert.match(prompt, /毫米/);
+  assert.match(prompt, /保留整張確認後的原圖/);
+  assert.match(prompt, /純文字答案對照/);
+  assert.match(prompt, /不製作教師答案圖/);
+  assert.match(prompt, /待教師審核/);
+  assert.doesNotMatch(prompt, /比對24句|JSON|Python|PIL/);
+});
+
+test('quick edit prompt supports surgical local fixes without rewriting or dropping blanks', () => {
+  const app = setup({quickEditIssues:'補回乳牛智慧裝置題，並把作答框放大'});
+  const prompt = app.ids.get('quick-edit-prompt').value;
+  assert.match(prompt, /補回乳牛智慧裝置題，並把作答框放大/);
+  assert.match(prompt, /不要擅自自由重寫、換題或減題/);
+  assert.match(prompt, /重新清晰生成一張乾淨新圖/);
+  assert.match(prompt, /不製作教師答案圖/);
+  app.run("state.quickEditIssues = ''; render()");
+  assert.match(app.ids.get('quick-edit-prompt').value, /25～30 mm/);
 });
 
 test('blocked clipboard reveals a collapsed prompt and selects all text for manual copy', async () => {
@@ -186,3 +207,46 @@ test('clipboard fallback attempts the browser copy command before asking for man
  assert.equal(app.run("state.numbering"),'不顯示題號');
  assert.equal(setup({numbering:'一般題號',visualDesignVersion:1}).run("state.numbering"),'一般題號');
  });
+
+test('A4 millimetre dimensions follow the selected portrait or landscape layout', () => {
+  const landscape = setup({layout: '橫式'});
+  for (const fn of ['writingSpaceRule()', 'quickEditPrompt()', 'studentPdfCheckPrompt()']) {
+    const text = landscape.run(fn);
+    assert.match(text, /A4橫式（297×210 mm）/, fn);
+    assert.doesNotMatch(text, /210×297/, fn);
+  }
+  const portrait = setup({layout: '直式'});
+  for (const fn of ['writingSpaceRule()', 'quickEditPrompt()', 'studentPdfCheckPrompt()']) {
+    const text = portrait.run(fn);
+    assert.match(text, /A4直式（210×297 mm）/, fn);
+    assert.doesNotMatch(text, /297×210|橫式/, fn);
+  }
+});
+
+test('Step 1 textbook deconstruction prompt precedes worksheet generation without developer jargon', () => {
+  const app = setup({directGrade: '4', directSubject: '社會', quickBlankAmount: ''});
+  const deconstruct = app.ids.get('deconstruct-prompt').value;
+  assert.match(deconstruct, /來源確認/);
+  assert.match(deconstruct, /教材核心分析/);
+  assert.match(deconstruct, /關聯架構重組/);
+  assert.match(deconstruct, /先不要出填空題，也不要開始畫圖/);
+  assert.doesNotMatch(deconstruct, /JSON|Python|PIL|SVG|Codex/i);
+  for (const id of ['chatgpt-pdf-prompt', 'direct-prompt']) {
+    const prompt = app.ids.get(id).value;
+    assert.match(prompt, /拆解教材/);
+    assert.match(prompt, /來源確認/);
+    assert.match(prompt, /關聯架構重組/);
+    assert.match(prompt, /絕不把「個人化格」印在學生圖上/);
+  }
+});
+
+test('examples showcase defaults to pure ChatGPT Web text-only example and keeps legacy comparison examples', () => {
+  const app = setup();
+  assert.equal(app.ids.get('preview-image').src, './assets/project-examples/integrated4-service-student.png');
+  assert.equal(app.ids.get('showcase-switch').hidden, true);
+  assert.match(app.ids.get('preview-pdf').href, /四上綜合-幸福服務滿校園-20261203\.html$/);
+  assert.match(app.ids.get('preview-version').textContent, /純文字答案/);
+  app.run("document.getElementById('example-subject').value = 'taiwan30-scenes'; renderComparison()");
+  assert.equal(app.ids.get('showcase-switch').hidden, false);
+  assert.equal(app.ids.get('preview-pdf').href, './assets/project-examples/taiwan30-scenes-student.pdf');
+});
