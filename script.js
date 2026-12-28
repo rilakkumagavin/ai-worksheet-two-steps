@@ -108,9 +108,9 @@ function validateWorksheet(settings) {
   return [...new Set(errors)];
 }
 const directSubjects = ['國語', '數學', '英語', '自然', '社會', '生活', '綜合活動', '藝術', '健康與體育', '本土語文'];
-let state = {quickBlankAmount:'',quickEditIssues:'',directGrade:'',directSubject:'',grade:'middle',subject:'',lesson:'',pages:'',material:'',plan:'',phonetic:'grade',blankMode:'flexible',blankAmount:'16',countBasis:'whole_sheet',difficulty:'一般',reviewMode:'teacher',goal:'尋找關聯性',version:'',numbering:'不顯示題號',layout:'橫式',issues:'',checks:{},qaVersion:4,visualDesignVersion:1,step:1};
+let state = {quickBlankAmount:'',pageMode:'single',quickEditIssues:'',directGrade:'',directSubject:'',grade:'middle',subject:'',lesson:'',pages:'',material:'',plan:'',phonetic:'grade',blankMode:'flexible',blankAmount:'16',countBasis:'whole_sheet',difficulty:'一般',reviewMode:'teacher',goal:'尋找關聯性',version:'',numbering:'不顯示題號',layout:'橫式',issues:'',checks:{},qaVersion:4,visualDesignVersion:1,step:1};
 let storageAvailable = true;
-try {const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved && typeof saved==='object' && !Array.isArray(saved)){for(const key of ['subject','lesson','pages','material','plan','issues','goal','version','quickBlankAmount','quickEditIssues','directGrade','directSubject'])if(typeof saved[key]==='string')state[key]=saved[key];if(gradeInfo[saved.grade])state.grade=saved.grade;/* 舊 grade 設定沿用，依新年級規則解析。 */ if(['grade','on','off'].includes(saved.phonetic))state.phonetic=saved.phonetic;if(Number.isInteger(Number(saved.blankAmount)) && Number(saved.blankAmount)>0)state.blankAmount=String(saved.blankAmount);if(['whole_sheet','per_part'].includes(saved.countBasis))state.countBasis=saved.countBasis;if(['基礎','一般','進階'].includes(saved.difficulty))state.difficulty=saved.difficulty;if(saved.visualDesignVersion===1&&['一般題號','不顯示題號'].includes(saved.numbering))state.numbering=saved.numbering;if(['橫式','直式'].includes(saved.layout))state.layout=saved.layout;if(saved.qaVersion===state.qaVersion&&saved.checks&&typeof saved.checks==='object'&&!Array.isArray(saved.checks))state.checks=saved.checks;if(!['grade','on','off'].includes(saved.phonetic))state.checks={};if(['teacher','ai'].includes(saved.reviewMode))state.reviewMode=saved.reviewMode;if(['flexible','exact'].includes(saved.blankMode))state.blankMode=saved.blankMode;if(saved.step===2)state.step=2;if(saved.qaVersion!==4 && saved.countBasis==='per_part' && Number.isInteger(Number(saved.blankAmount)) && Number(saved.blankAmount)>0){state.blankAmount=String(Number(saved.blankAmount)*3);state.countBasis='whole_sheet';}}}catch{storageAvailable=false;}
+try {const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved && typeof saved==='object' && !Array.isArray(saved)){for(const key of ['subject','lesson','pages','material','plan','issues','goal','version','quickBlankAmount','quickEditIssues','directGrade','directSubject'])if(typeof saved[key]==='string')state[key]=saved[key];if(['single','split'].includes(saved.pageMode))state.pageMode=saved.pageMode;if(gradeInfo[saved.grade])state.grade=saved.grade;/* 舊 grade 設定沿用，依新年級規則解析。 */ if(['grade','on','off'].includes(saved.phonetic))state.phonetic=saved.phonetic;if(Number.isInteger(Number(saved.blankAmount)) && Number(saved.blankAmount)>0)state.blankAmount=String(saved.blankAmount);if(['whole_sheet','per_part'].includes(saved.countBasis))state.countBasis=saved.countBasis;if(['基礎','一般','進階'].includes(saved.difficulty))state.difficulty=saved.difficulty;if(saved.visualDesignVersion===1&&['一般題號','不顯示題號'].includes(saved.numbering))state.numbering=saved.numbering;if(['橫式','直式'].includes(saved.layout))state.layout=saved.layout;if(saved.qaVersion===state.qaVersion&&saved.checks&&typeof saved.checks==='object'&&!Array.isArray(saved.checks))state.checks=saved.checks;if(!['grade','on','off'].includes(saved.phonetic))state.checks={};if(['teacher','ai'].includes(saved.reviewMode))state.reviewMode=saved.reviewMode;if(['flexible','exact'].includes(saved.blankMode))state.blankMode=saved.blankMode;if(saved.step===2)state.step=2;if(saved.qaVersion!==4 && saved.countBasis==='per_part' && Number.isInteger(Number(saved.blankAmount)) && Number(saved.blankAmount)>0){state.blankAmount=String(Number(saved.blankAmount)*3);state.countBasis='whole_sheet';}}}catch{storageAvailable=false;}
 if (state.material === chineseExample.material && state.blankAmount === '16') {
   Object.assign(state, chineseExample, { checks: {}, plan: '' });
 }
@@ -137,15 +137,18 @@ function blankRule(settings = state) {
   } else if (settings.blankMode === 'exact') {
     quantity = '尚未填入有效格數，請先詢問使用者。';
   }
-  return `${quantity}依概念安排三或四個有關聯的概念群（「每部分各計」固定四區）。每個填空框計一格，姓名日期、裝飾與開放理由題不計。只做單張 A4${state.layout}（一圖一頁），禁止拆頁；若指定格數超出單張可寫範圍，如實建議調整而不偷偷減題。開放經驗格最多 2 格（僅於純文字答案標「個人化格」、列「依學生作答」與評分重點，絕不把「個人化格」印在學生圖上）。難度：${state.difficulty}（與格數獨立）；學習目標：${state.goal || '待指定'}（若為尋找關聯性，至少半數空格評量教材支持的比較、因果、先後、分類、條件或影響）。`;
+  const pageRule = state.pageMode === 'split'
+    ? `超過 20 格拆 2 頁 A4${state.layout}（每頁 3 區、最多 16 格，絕不縮小字級或壓扁作答格硬塞一頁）；先產出第 1 頁，再以相同畫風產出第 2 頁。`
+    : `只做單張 A4${state.layout}（一圖一頁），禁止拆頁；若指定格數超出單張可寫範圍，如實建議調整而不偷偷減題。`;
+  return `${quantity}依概念安排三或四個有關聯的概念群（「每部分各計」固定四區；拆 2 頁時每頁固定 3 區）。每個填空框計一格，姓名日期、裝飾與開放理由題不計。${pageRule}開放經驗格最多 2 格（僅於純文字答案標「個人化格」、列「依學生作答」與評分重點，絕不把「個人化格」印在學生圖上）。難度：${state.difficulty}（與格數獨立）；學習目標：${state.goal || '待指定'}（若為尋找關聯性，至少半數空格評量教材支持的比較、因果、先後、分類、條件或影響）。`;
 }
 
 function gradeBranchRule() {
   const phoneticOverride = state.phonetic === 'grade' ? '' : `網站明確指定${state.phonetic === 'on' ? '加注音' : '不加注音'}。\n`;
   return `【年級與 20～30 格判斷】
-- 1–2年級：大字短句、具體情境、每格一概念，預設加注音並逐字核對；取約 20 格，若加注音後單張放不下大字與大作答格，以清楚好寫為優先並說明格數。
-- 3–4年級：情境填空為主（比較、順序、因果），預設不加注音，依課文份量與難易度多取 20～24 格。
-- 5–6年級：依份量與難易度判斷 20～30 格（要兼顧大作答格與繁體字清晰度，難度高、推理多或單課建議取 20～24 格；全單元統整且短句極精簡時可取 24～30 格），不加注音，納入結合兩個以上不同教材線索的比較或跨案例統整（相鄰單句抄名詞不算跨線索推論，基礎比較也不誇稱高難度推論）。
+- 1–2年級：大字短句、具體情境、每格一概念，預設加注音並逐字核對；依份量取約 12～20 格，若加注音後單張放不下大字與大作答格，以清楚好寫為優先並說明格數。
+- 3–4年級：情境填空為主（比較、順序、因果），預設不加注音；三年級約 12～20 格，四年級依課文份量與難易度可取 20～30 格（單頁多取 20～24 格，超過 20 格若改用拆 2 頁滿版漫畫則每頁最多 16 格）。
+- 5–6年級：依份量與難易度判斷 20～30 格（要兼顧大作答格與繁體字清晰度，難度高、推理多或單課建議取 20～24 格；全單元統整或拆 2 頁時可取 24～30 格以上），不加注音，納入結合兩個以上不同教材線索的比較或跨案例統整（相鄰單句抄名詞不算跨線索推論，基礎比較也不誇稱高難度推論）。
 ${phoneticOverride}保留必要主詞、比較對象與「多數／可能／較／在…條件下」等限定語（如「多數」不寫成「全部」，「天然林／人工林」分開）；老師明確指定格數或注音時以老師為優先。`;
 }
 
@@ -186,6 +189,17 @@ function phoneticRule(){return usesPhonetic()?'注音標示：指定注音芫荽
 function materialForImage(){return state.material.trim();}
 function studentNumberRule(){return state.numbering==='不顯示題號'?'無題號：學生圖不顯示任何題號、分區序號、標題格數、教材頁碼或內部編號；出圖前移除所有編號。題句不用「第幾題／前題」指涉，改為具體操作或情境描述；課文必要數量資料仍保留。':'題號採一般題號；內部編號不印到學生圖。';}
 function visualWorksheetRule() {
+  if (state.pageMode === 'split') {
+    return `【拆 2 頁滿版漫畫三橫列版型（超過 20 格不縮字硬塞）】
+若附風格參考 PNG，借鏡其構圖、線條、字體與滿版漫畫豐富度，內容完全依本次教材重做。
+每頁採 A4${state.layout}（${a4Size()}），主體為 3 個圓角手繪橫列由上到下閱讀（每頁最多 16 格，不強套四等欄，也絕不排成「旁邊一張圖＋底下連排多行純文字考卷」）。
+★ 每列左上角為雲朵形粗黑手寫感分區標題；第 1 列與第 2 列交界正中央放大型雲朵主標題寫課名，旁邊點綴本課小插圖，雲朵不可遮住題句與空白框。
+★ 一題一格滿版漫畫：每列依題數左右均分成等高的圓角漫畫格，每格上方約三分之一放粗黑大字題句，下方約三分之二是填滿該格的手繪漫畫場景（有人物動作、表情、左右對照、前後變化或局部放大圖線索，不留大片空白，不固定每區插圖組數，也不畫多餘中文標籤）。
+★ 寬大作答框：每個空白圓角框都是完全空白的白色框，高度約為題句字高的 2 倍（印成 A4 約 9 mm），寬度至少可手寫 4 個國字；除作答框外，不新增像作答框的空白概念圖節點。尺寸數字僅供排版參考，絕不印在圖上；未實際紙本試印前，不宣稱手寫舒適度通過。
+${bwRule()}
+${mapRule()}
+每頁頁首頂端細字標「年級 科目｜單元｜第 1/2 頁（或第 2/2 頁）」，右上留「班級：＿＿＿ 姓名：＿＿＿ 日期：＿＿＿」；頁底左側緞帶寫「我們發現……」，右接三段空心箭頭觀念串聯（須有該頁題目支持且不含任何答案字）。`;
+  }
   return `【版型與圖文一體規則（拒絕「一堆純文字問題」）】
 若附版型參考 PNG，借鏡其「無題號、手繪視覺筆記／情境漫畫般活潑流動」的構圖節奏，內容完全依本次教材重做，但比參考圖更「精簡背景、放大作答框」。
 A4${state.layout}，核心問題串聯三或四個自然流動的概念場景（不強套四等欄，不畫四個死板大方框把整頁切成四格考卷）。
@@ -272,7 +286,17 @@ ${reviewRule()}`;
   const deconstructStep = direct
     ? '先簡要輸出本課的「拆解教材」三項：1.來源確認（課名、PDF頁序與印刷頁碼、缺漏）；2.教材核心分析（核心問題、學習目標、3～5個主要重點、例子與關鍵詞）；3.關聯架構重組（重組為三或四個呈現遞進、因果、比較或時序關係的概念場景與箭頭脈絡），不照頁面流水帳摘要，再據此設計題句。'
     : '若前文尚未拆解教材，先依序完成：1.來源確認（課名、PDF頁序與印刷頁碼、缺漏）；2.教材核心分析（核心問題、學習目標、3～5個主要重點、例子與關鍵詞）；3.關聯架構重組（三或四個呈現遞進、因果、比較或時序關係的概念場景與箭頭脈絡），經確認後再據此設計題句。若前文已完成拆解，請直接沿用已確認架構。';
-  return `請依本對話附上的教材 PDF 與教材拆解架構，製作一張黑白「圖像式填空學生學習單」，並在圖後直接以純文字列出答案對照（不製作教師答案圖或教師版 PDF）。若缺少可讀教材，請提醒補上，不猜內容。
+  const splitMode = state.pageMode === 'split';
+  const sheetHeadline = splitMode
+    ? '兩頁黑白「滿版漫畫情境填空學生學習單」（超過 20 格拆 2 頁，每頁 3 區、最多 16 格）'
+    : '一張黑白「圖像式填空學生學習單」';
+  const section2Title = splitMode
+    ? '【二、滿版漫畫三橫列、大作答格、無題號與防洩答】'
+    : '【二、小圖大作答格、無題號與防洩答】';
+  const generateStep = splitMode
+    ? `1. 依拆解出的概念脈絡，在內部鎖定全份 2 頁的逐字完整學生題句（每頁 3 區、最多 16 格）並完成全頁洩答掃描後，**立即啟動圖片生成工具先產出第 1 頁 A4${state.layout} 學生學習單圖片**；${direct ? '完成第 1 頁後，接著再以相同畫風產出第 2 頁 A4' + state.layout + ' 學生學習單圖片。' : '產出第 1 頁與第 1 頁純文字答案對照後，等老師確認或回覆「繼續第 2 頁」，再以相同畫風產出第 2 頁。'}不要只回傳文字大綱就停住。`
+    : `1. 依拆解出的三或四個概念場景，在內部鎖定逐字完整學生題句並完成全頁洩答掃描後，**立即啟動圖片生成工具產出單張 A4${state.layout} 學生學習單圖片**；不要只回傳文字大綱就停住。`;
+  return `請依本對話附上的教材 PDF 與教材拆解架構，製作${sheetHeadline}，並在圖後直接以純文字列出答案對照（不製作教師答案圖或教師版 PDF）。若缺少可讀教材，請提醒補上，不猜內容。
 ${setup}
 
 【一、拆解教材、來源依據與格數】
@@ -282,35 +306,44 @@ ${gradeBranchRule()}
 ${scopeFilter}
 只依附件出題，不補教材外事實；讀不到處標待查。自然科一活動一份、社會科一課一份（除非老師指定全單元統整）。不把同一句或同一概念重複出兩次。
 
-【二、小圖大作答格、無題號與防洩答】
+${section2Title}
 ${visualWorksheetRule()}
 ${studentNumberRule()}
 ${phoneticRule()}
 ${bankRule()}
 
 【三、直接生圖與純文字答案】
-1. 依拆解出的三或四個概念場景，在內部鎖定逐字完整學生題句並完成全頁洩答掃描後，**立即啟動圖片生成工具產出單張 A4${state.layout} 學生學習單圖片**；不要只回傳文字大綱就停住。
-2. 呼叫圖片生成工具時，**務必把全部鎖定的每一句繁體中文題句、空格位置、場景標題、對應小圖與頁底固定文字，原封不動逐字完整寫進生圖工具的文字指令裡**——**絕不可只傳概念摘要、大綱或英文概述給生圖工具**（否則生圖工具會自行減題、改寫句子、編造課外內容，或把頁底流程畫成空白框）。絕不印答案、題號、頁碼或尺寸數字，角落標「待教師審核」。若圖片工具無法使用或配額受限，請如實回報並附定稿題句，不假稱已完成出圖。
-3. 產圖後看實圖逐句自檢：無漏句、無重複句、無擅自減題改字、插畫小巧且作答格大、無壓字截切、全頁含頁腳無洩答；若有缺漏請明指哪一句方便老師局部微調。
-4. 圖下**直接以純文字逐句列答案對照**（依場景分組，逐字抄錄實圖上的完整題句，不要省略前半句：實圖完整短題句 → 主答案〔可接受同義說法〕｜課本頁碼與依據；可接受答案代回句子須通順；不製作教師答案圖或教師版 PDF）。最後標「待教師審核；實際書寫舒適度待紙本試印確認」。`;
+${generateStep}
+2. 呼叫圖片生成工具時，**務必把全部鎖定的每一句繁體中文題句、空格位置、場景標題、對應插圖與頁底固定文字，原封不動逐字完整寫進生圖工具的文字指令裡**——**絕不可只傳概念摘要、大綱或英文概述給生圖工具**（否則生圖工具會自行減題、改寫句子、編造課外內容，或把頁底流程畫成空白框）。絕不印答案、題號、課本頁碼或尺寸數字，角落標「待教師審核」。若圖片工具無法使用或配額受限，請如實回報並附定稿題句，不假稱已完成出圖。
+3. 產圖後看實圖逐句自檢：無漏句、無重複句、無擅自減題改字、作答格寬大留白、無壓字截切、全頁含頁腳無洩答；若有缺漏請明指哪一句方便老師局部微調。
+4. 圖下**直接以純文字逐句列答案對照**（依頁別與場景分組，逐字抄錄實圖上的完整題句，不要省略前半句：實圖完整短題句 → 主答案〔可接受同義說法〕｜課本頁碼與依據；可接受答案代回句子須通順；不製作教師答案圖或教師版 PDF）。最後標「待教師審核；實際書寫舒適度待紙本試印確認」。`;
 }
 
 function quickEditPrompt() {
   const custom = state.quickEditIssues.trim();
+  const splitMode = state.pageMode === 'split';
   const focus = custom
     ? `本次需要修正的項目：\n${custom}`
-    : `本次需要修正的項目（請依實際圖片調整，若老師有補充則以補充為準）：
+    : (splitMode
+      ? `本次需要修正的項目（請依實際圖片調整，若老師有補充則以補充為準）：
+- 維持滿版漫畫三橫列與中央雲朵主標題構圖，保留每格上方題句與下方漫畫場景，並把空白圓角框放大至高度約 9 mm、可手寫 4 個國字。
+- 補回漏掉的句子或修正錯字、重複句、壓字裁切，移除插圖內任何多餘中文標籤，並消除所有同句自洩與跨題／頁腳洩答。`
+      : `本次需要修正的項目（請依實際圖片調整，若老師有補充則以補充為準）：
 - 把所有插畫人物、動物、建築與背景景物明顯縮小到原約六成，壓扁精簡頁首頁尾裝飾，把空間讓給大作答框與留白。
 - 明顯放大並加高每一個作答框：以單張 A4${state.layout}（${a4Size()}）換算，目標寬約 25～30 mm、高約 7～8 mm（框高明顯略高於正文字高，不畫成細扁長條；單字短格也不窄於約 20 mm、不低於約 6 mm；長詞再加寬），尺寸數字絕不印在圖上。
-- 補回漏掉的句子或修正錯字、重複句、壓字裁切，並消除所有同句自洩與跨題／頁腳洩答。`;
+- 補回漏掉的句子或修正錯字、重複句、壓字裁切，並消除所有同句自洩與跨題／頁腳洩答。`);
+  const pageRule = splitMode
+    ? `3. 維持本頁的滿版漫畫三橫列與大作答框，不要把兩頁硬塞回一頁，也不可靠縮小正文騰空間；不新增像作答框的空白概念圖節點。
+4. 仍是 A4${state.layout}（${a4Size()}）、黑白線稿、繁體中文、無題號、無課本頁碼、無答案詞語庫，保留「待教師審核」小字與頁底「我們發現……」觀念串聯。`
+    : `3. 靠「縮小插畫、簡化背景與壓扁頁首頁尾」來放大作答格與留白，不可靠縮小正文或拆成兩頁騰空間；仍維持活潑小場景與對話／操作／比較／筆記自然混合，不改回呆板直欄題單或等高題卡，也不新增像作答框的空白概念圖節點。
+4. 仍是單張 A4${state.layout}、黑白線稿、繁體中文、無題號、無分區序號、無格數或頁碼、無答案詞語庫，保留「待教師審核」小字與精簡頁底概念串聯。`;
   return `請修正本對話剛生成的學生學習單圖片，不要擅自自由重寫、換題或減題。
 ${focus}
 
 【修圖方式與務必守住的規則】
-1. 防止繁體中文字形糊掉：若本次只修 1～2 處小細節，可在原圖局部修補；若需修正 3 處以上文字，或要整體放大加高作答格，請**改用「修正後的逐字鎖定題句清單」重新清晰生成一張乾淨新圖**（維持同樣的小圖大格無題號場景風格），避免在同一張舊圖上反覆疊改導致原本清楚的繁體字糊掉。
+1. 防止繁體中文字形糊掉：若本次只修 1～2 處小細節，可在原圖局部修補；若需修正 3 處以上文字，或要整體放大加高作答格，請**改用「修正後的逐字鎖定題句清單」重新清晰生成一張乾淨新圖**（維持同樣的風格與構圖），避免在同一張舊圖上反覆疊改導致原本清楚的繁體字糊掉。
 2. 完整保留其餘所有正確題句、作答框與原概念（不漏句、不把同一句重複印兩次、不擅自合併或減少格數、不改動「多數／可能／較」等限定語與課本區分）。
-3. 靠「縮小插畫、簡化背景與壓扁頁首頁尾」來放大作答格與留白，不可靠縮小正文或拆成兩頁騰空間；仍維持活潑小場景與對話／操作／比較／筆記自然混合，不改回呆板直欄題單或等高題卡，也不新增像作答框的空白概念圖節點。
-4. 仍是單張 A4${state.layout}、黑白線稿、繁體中文、無題號、無分區序號、無格數或頁碼、無答案詞語庫，保留「待教師審核」小字與精簡頁底概念串聯。
+${pageRule}
 5. 完成後務必在同一則回覆的圖片下方，逐句清點全部題句與作答框、確認全頁（含頁腳）無洩答與無錯字，並附上最新「純文字逐句答案對照」（逐字抄錄實圖完整題句）。不製作教師答案圖。`;
 }
 
@@ -320,13 +353,23 @@ ${teacherOverlayRule()}
 學生圖、教師圖分別等比例嵌入PDF，多頁按順序合併，不拉伸、不裁切，學生PDF不混入答案。核對頁數、尺寸、可開啟、格數、各部分分配、答案及來源。無工具時說明未完成部分，不冒稱完成。
 全部標待教師審核；QA區分已機器核查、尚待人工核查、未通過。未試印、學生試作、教師確認如實列未完成。`;}
 
-function studentPdfCheckPrompt(){return `請檢查本對話已確認的學生學習單原圖，核對題句與實際列印尺寸，並將確認後的原圖等比例匯出為單頁 A4${state.layout} 學生 PDF（不製作教師答案圖或教師版 PDF）。
-1. 逐句抄錄實圖上的完整題句，確認總格數、無漏句、無重複句、無題號／分區序號／頁碼、無錯字壓字裁切，且完整保留後接詞與「多數／可能／較」等限定語。
+function studentPdfCheckPrompt(){
+  const splitMode = state.pageMode === 'split';
+  const pdfTarget = splitMode ? `兩頁 A4${state.layout} 學生 PDF` : `單頁 A4${state.layout} 學生 PDF`;
+  const embedLine = splitMode
+    ? '4. 保留已確認的第 1 頁與第 2 頁原圖與滿版漫畫構圖，按頁序等比例嵌入兩頁 A4 學生 PDF（不拉伸、不裁切，禁止把兩頁壓成一頁或重排成直欄題單）。若只做極小錯字修補，請先記錄修正處再匯出。'
+    : '4. 保留整張確認後的原圖與小圖大格場景構圖，等比例嵌入單頁 A4 學生 PDF（不拉伸、不裁切，禁止裁成卡片重排成等寬直欄題單）。若只做極小錯字修補，請先記錄修正處再匯出。';
+  const checkLine = splitMode
+    ? '5. 核對兩頁 A4 學生 PDF 可開啟、共兩頁且與第 1、2 頁原圖一致；並提供一份與實圖逐句對齊的「純文字答案對照」（確認每個可接受答案代回句子通順、來源頁碼正確）。'
+    : '5. 核對單頁 A4 學生 PDF 可開啟、只有一頁且與原圖一致；並提供一份與實圖逐句對齊的「純文字答案對照」（確認每個可接受答案代回句子通順、來源頁碼正確）。';
+  return `請檢查本對話已確認的學生學習單原圖，核對題句與實際列印尺寸，並將確認後的原圖等比例匯出為${pdfTarget}（不製作教師答案圖或教師版 PDF）。
+1. 逐句抄錄實圖上的完整題句，確認總格數、無漏句、無重複句、無題號／課本頁碼、無錯字壓字裁切，且完整保留後接詞與「多數／可能／較」等限定語。
 2. 掃描全頁交叉洩答（包含主標題、副標、對話泡泡、插畫標籤、頁腳與補畫文字），確認沒有直接露出任何主答案或可接受說法，也沒有像作答框的空白概念圖節點。
-3. 依單頁 A4${state.layout}（${a4Size()}）換算實圖上各作答框的實際寬高（毫米），列出最小值與範圍，並說明短詞與長詞是否容易手寫；未實際紙本試印前，不宣稱手寫舒適度已通過。
-4. 保留整張確認後的原圖與小圖大格場景構圖，等比例嵌入單頁 A4 學生 PDF（不拉伸、不裁切，禁止裁成卡片重排成等寬直欄題單）。若只做極小錯字修補，請先記錄修正處再匯出。
-5. 核對單頁 A4 學生 PDF 可開啟、只有一頁且與原圖一致；並提供一份與實圖逐句對齊的「純文字答案對照」（確認每個可接受答案代回句子通順、來源頁碼正確）。
-6. 清楚標註「待教師審核；紙本試印與學生試作尚未完成」。若匯出功能當下無法使用，請如實說明，不可假稱已完成 PDF。`;}
+3. 依每頁 A4${state.layout}（${a4Size()}）換算實圖上各作答框的實際寬高（毫米），列出最小值與範圍，並說明短詞與長詞是否容易手寫；未實際紙本試印前，不宣稱手寫舒適度已通過。
+${embedLine}
+${checkLine}
+6. 清楚標註「待教師審核；紙本試印與學生試作尚未完成」。若匯出功能當下無法使用，請如實說明，不可假稱已完成 PDF。`;
+}
 
 function render(){$('blankAmount').disabled=state.blankMode!=='exact';$('countBasis').disabled=state.blankMode!=='exact';const pdfPrompt = chatgptPdfPrompt();
   if ($('deconstruct-prompt')) $('deconstruct-prompt').value = chatgptDeconstructPrompt();
@@ -369,7 +412,7 @@ async function copyText(text,field){
     toast('已展開並選取完整指令，請按 Ctrl+C（Mac：⌘C）複製。');
   }else toast('自動複製不可用，請手動選取文字複製。');
 }
-for(const key of [...editableExampleFields, 'reviewMode', 'quickBlankAmount', 'quickEditIssues', 'directGrade', 'directSubject']){if(!$(key))continue;$(key).value=state[key];$(key).addEventListener('input',()=>{state[key]=$(key).value;if(key!=='issues' && key!=='quickEditIssues')clearChecks();render();save();});}
+for(const key of [...editableExampleFields, 'reviewMode', 'quickBlankAmount', 'pageMode', 'quickEditIssues', 'directGrade', 'directSubject']){if(!$(key))continue;$(key).value=state[key];$(key).addEventListener('input',()=>{state[key]=$(key).value;if(key!=='issues' && key!=='quickEditIssues')clearChecks();render();save();});}
 document.querySelectorAll('[data-grade]').forEach(el=>el.addEventListener('click',()=>{state.grade=el.dataset.grade;clearChecks();render();save();}));
 document.querySelectorAll('[data-check]').forEach(el=>{el.checked=state.checks[el.dataset.check]===true;el.addEventListener('change',()=>{state.checks[el.dataset.check]=el.checked;updateQaCount();save();});});
 updateQaCount();
@@ -416,6 +459,13 @@ const projectExamples = {
     "qaHref": "./範例/四上綜合-幸福服務滿校園-20261203.html",
     "textOnly": true
   },
+  "science4-3-1": {
+    "title": "四上自然 3-1｜聲音如何產生和傳播・純 ChatGPT 網頁版兩頁實測（24格）",
+    "description": "全程純 ChatGPT 網頁版製作：超過 20 格拆為兩頁 A4 橫式（第 1 頁 13 格：4＋4＋5；第 2 頁 11 格：3＋4＋4，共 24 格），採滿版漫畫三橫列、無題號、寬大作答格與純文字逐句答案對照。已逐格看圖核對 24／24 題句與畫面；待教師審核與紙本試印。",
+    "qaHref": "./範例/四上自然-3-1-聲音如何產生和傳播-24格.html",
+    "textOnly": true,
+    "pages": 2
+  },
   "taiwan30-scenes": {"title": "五上社會｜發現臺灣之美・無題號場景填空（舊版比較）", "description": "30個句中填空，穿插於對話、操作、比較與筆記場景。學生版不印題號、分區序號或格數，舊版提供同圖教師答案版對照；框寬約 12.55–19.52 mm，待教師審核及試印。", "qaHref": "./範例/無編號場景30格-20261203.html"},
   "science": {"title": "四上自然｜地表環境會變動嗎？・進階版（舊版比較）", "description": "單張12格（4＋4＋4）。比較實驗條件、區分觀察與原因，再用證據推論環境影響。來源：活動2，課本18–22頁。待教師審核。"},
   "chinese": {"title": "四上國語｜奶奶的排骨粥・進階版（舊版比較）", "description": "單張12格（4＋4＋4）。連讀不同時期，找出對比、動作線索與祖孫情感。來源：第2課正文15–17頁；合理推論可有不同說法。待教師審核。"},
@@ -442,7 +492,7 @@ function renderComparison() {
   $('preview-version').textContent = label;
   $('preview-download').href = imagePath;
   $('preview-download').textContent = item.textOnly
-    ? '下載學生原圖 PNG ↓'
+    ? `下載學生原圖${item.pages ? `第${page}頁` : ''} PNG ↓`
     : '下載' + label + (item.pages ? `第${page}頁` : '') + '圖片 ↓';
   if (item.textOnly) {
     $('preview-pdf').href = item.qaHref;

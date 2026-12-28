@@ -252,3 +252,35 @@ test('examples showcase defaults to pure ChatGPT Web text-only example and keeps
   assert.equal(app.ids.get('showcase-switch').hidden, false);
   assert.equal(app.ids.get('preview-pdf').href, './assets/project-examples/taiwan30-scenes-student.pdf');
 });
+
+test('two-page comic science 3-1 example switches pages and keeps zero developer jargon', () => {
+  const app = setup();
+  app.run("document.getElementById('example-subject').value = 'science4-3-1'; document.getElementById('example-page').value = '1'; renderComparison()");
+  assert.equal(app.ids.get('showcase-switch').hidden, true);
+  assert.equal(app.ids.get('example-page-control').hidden, false);
+  assert.equal(app.ids.get('preview-image').src, './assets/project-examples/science4-3-1-student-1.png');
+  assert.match(app.ids.get('preview-download').textContent, /第1頁/);
+  assert.match(app.ids.get('preview-pdf').href, /四上自然-3-1-聲音如何產生和傳播-24格\.html$/);
+  app.run("document.getElementById('example-page').value = '2'; renderComparison()");
+  assert.equal(app.ids.get('preview-image').src, './assets/project-examples/science4-3-1-student-2.png');
+  assert.match(app.ids.get('preview-download').textContent, /第2頁/);
+  const pageHtml = fs.readFileSync('範例/四上自然-3-1-聲音如何產生和傳播-24格.html', 'utf8');
+  assert.doesNotMatch(pageHtml, /JSON|Python|PIL|SVG|Codex|B01|\bQA\b/i);
+  assert.equal(fs.existsSync('assets/project-examples/science4-3-1-student-1.png'), true);
+  assert.equal(fs.existsSync('assets/project-examples/science4-3-1-student-2.png'), true);
+});
+
+test('split two-page comic mode updates prompts cleanly without developer jargon', () => {
+  const app = setup({pageMode: 'split', quickBlankAmount: '24', directGrade: '4', directSubject: '自然'});
+  for (const id of ['chatgpt-pdf-prompt', 'direct-prompt']) {
+    const prompt = app.ids.get(id).value;
+    assert.match(prompt, /拆 2 頁/);
+    assert.match(prompt, /每頁 3 區、最多 16 格/);
+    assert.match(prompt, /滿版漫畫三橫列/);
+    assert.match(prompt, /網站指定整份24格/);
+    assert.doesNotMatch(prompt, /JSON|Python|PIL|SVG|Codex|B01|\bQA\b/i, id);
+  }
+  assert.match(app.ids.get('quick-edit-prompt').value, /滿版漫畫三橫列/);
+  assert.match(app.ids.get('student-pdf-check-prompt').value, /兩頁 A4橫式/);
+  assert.doesNotMatch(app.ids.get('student-pdf-check-prompt').value, /JSON|Python|PIL|SVG|Codex|B01|\bQA\b/i);
+});
